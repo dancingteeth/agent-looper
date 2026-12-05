@@ -45,7 +45,9 @@ bump, or when someone claims “X is cheaper” and you want the same method on
    | tokens / $ if present | Loop cost, not just the last answer (`formatUsageSummaryLine`) |
    | stagnation / review-gate cycles | Hidden spend |
 
-5. Compare means. A configuration that fails verify is **not** cheaper.
+5. Compare means, and report each configuration's min–max across its trials beside the mean.
+   If the ranges overlap, call it a tie: with n = 3 a gap inside run-to-run spread is noise, not a winner.
+   A configuration that fails verify is **not** cheaper.
 
 Replay a historical run the same way: keep the bundle, swap one field, compare
 the new `run-report.md` to the old one. `log.ndjson` is the replay surface —
