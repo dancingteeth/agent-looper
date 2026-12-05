@@ -10,7 +10,9 @@ tags:
 
 Notable changes to `@dancingteeth/agent-looper`. Dates are UTC.
 
-## Unreleased
+## 0.9.1 — 2026-12-05
+
+Protected test paths, and a model catalog refresh.
 
 ### New
 
