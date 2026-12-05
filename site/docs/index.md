@@ -17,7 +17,7 @@ Agent Looper is the npm package `@dancingteeth/agent-looper` and the CLI `agent-
 - Import shadcn/improve plans as loops (`agent-loop-import`): https://github.com/dancingteeth/agent-looper/blob/main/docs/improve-import.md
 - Embed API (contract for embedding Agent Looper): https://github.com/dancingteeth/agent-looper/blob/main/docs/embed-api.md
 - Security (reporting vulnerabilities): https://github.com/dancingteeth/agent-looper/blob/main/SECURITY.md
-- Changelog (0.8.7): https://github.com/dancingteeth/agent-looper/blob/main/CHANGELOG.md
+- Changelog (0.9.0): https://github.com/dancingteeth/agent-looper/blob/main/CHANGELOG.md
 - Agent Looper llms.txt: https://looper.dancingteeth.net/llms.txt
 - Agent Looper homepage (markdown): https://looper.dancingteeth.net/index.md
 

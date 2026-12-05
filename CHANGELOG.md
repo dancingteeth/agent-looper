@@ -10,6 +10,18 @@ tags:
 
 Notable changes to `@dancingteeth/agent-looper`. Dates are UTC.
 
+## 0.9.0 — 2026-12-05
+
+Baseline verify check, and Cursor is no longer a default anywhere.
+
+### New
+
+- **`baselineVerify`: refuse an untouched baseline that is already green.** Before iteration 1 of a fresh run, the harness runs `verify` once. If it is already green, `verify.sh` cannot tell done from not done, so the loop parks as `status: waiting` without calling the worker. Set `baselineVerify: "warn"` to log and continue, or `"off"` to skip the check. A loop dir whose `log.ndjson` already has an iteration record skips the check, and env-class baseline failures continue. Fresh runs pay one extra `verify` run up front; set `"off"` if yours is slow.
+
+### Changed
+
+- **Cursor is no longer a default.** A `loop.json` with no `runtime` and no `costPreset` now picks from detected runtimes (the `minmax` ladder) instead of falling back to Cursor, and refuses to start when nothing is detected. `minmax` / `balanced` no longer jump to a Cursor/Grok judge whenever Cursor is installed; Cursor is last in the judge ladder. `loopConfigSchema` (embed API) now requires `runtime`. Explicit `runtime: "cursor"` and `costPreset: "cursor"` still work.
+
 ## 0.8.7 — 2026-11-22
 
 ### New
