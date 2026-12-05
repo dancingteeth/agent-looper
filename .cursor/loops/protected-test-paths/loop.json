@@ -1,0 +1,15 @@
+{
+  "runtime": "claude",
+  "model": "sonnet",
+  "reviewRuntime": "claude",
+  "reviewModel": "opus",
+  "maxIterations": 8,
+  "verify": "bash .cursor/loops/protected-test-paths/verify.sh",
+  "postQualityReview": true,
+  "reviewGate": true,
+  "maxReviewCycles": 2,
+  "stagnationThreshold": 3,
+  "mode": "forward",
+  "delayMs": 0,
+  "trustConfig": true
+}

@@ -40,6 +40,8 @@ export type LoopPromptInput = {
   deliverables?: string[]
   /** When true, warn that the previous worker reply used plain-text tool calls. */
   plainTextToolCallWarning?: boolean
+  /** Protected test/config globs (worker rule); unset = prompt unchanged. */
+  protectedPaths?: string[]
 }
 
 export function buildAgentLoopPrompt(input: LoopPromptInput): string {
@@ -85,7 +87,7 @@ The verifier failed **${input.stagnationRepeatCount}** times with the same outpu
       ? `${input.researchSection.trim()}\n\n`
       : ''
 
-  const rulesSection = renderLoopPromptRulesSection(agentsFile)
+  const rulesSection = renderLoopPromptRulesSection(agentsFile, input.protectedPaths)
   // Optional stable-head blocks after the rules. Each starts on its own line after a
   // blank line (the rules block has no trailing newline); with none set, the head is
   // byte-identical to a prompt without lessons or facts.

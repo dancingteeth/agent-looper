@@ -14,7 +14,13 @@ export const LOOP_SAFETY_RULES = [
   'Never write a tool call as plain text; invoke tools through the tool interface.',
 ] as const
 
-export function renderLoopPromptRulesSection(agentsFile: string): string {
+export function renderProtectedPathsRule(protectedPaths?: string[]): string | null {
+  if (!protectedPaths || protectedPaths.length === 0) return null
+  const globs = protectedPaths.map((g) => `\`${g}\``).join(', ')
+  return `Do **not** edit protected tests/config matching ${globs} — edits there are reverted and fail the iteration.`
+}
+
+export function renderLoopPromptRulesSection(agentsFile: string, protectedPaths?: string[]): string {
   const rules = [
     `1. Make **small, incremental** edits toward the goal.`,
     `2. Follow \`${agentsFile}\` and existing repo conventions.`,
@@ -24,6 +30,8 @@ export function renderLoopPromptRulesSection(agentsFile: string): string {
     `6. Do **not** edit ${FROZEN_FILES_MARKDOWN} — the harness restores them and fails the visit if you do.`,
     `7. Never write a tool call as **plain text**; invoke tools through the tool interface.`,
   ]
+  const protectedRule = renderProtectedPathsRule(protectedPaths)
+  if (protectedRule) rules.push(`${rules.length + 1}. ${protectedRule}`)
   return `## Rules\n\n${rules.join('\n')}`
 }
 

@@ -570,3 +570,28 @@ describe('resolveLoopDir', () => {
     expect(resolveLoopDir('/abs/loops/foo', '/repo')).toBe('/abs/loops/foo')
   })
 })
+
+describe('protectedPaths config', () => {
+  const base = { runtime: 'cursor', verify: 'true' }
+  it('defaults to off', () => {
+    const c = loopConfigSchema.parse(base)
+    expect(c.protectedPaths).toBeUndefined()
+    expect(c.protectedAllowNew).toBeUndefined()
+  })
+  it('accepts valid protectedPaths and protectedAllowNew arrays', () => {
+    const c = loopConfigSchema.parse({
+      ...base,
+      protectedPaths: ['**/*.test.ts', 'vitest.config.*'],
+      protectedAllowNew: ['**/*.test.ts'],
+    })
+    expect(c.protectedPaths).toEqual(['**/*.test.ts', 'vitest.config.*'])
+    expect(c.protectedAllowNew).toEqual(['**/*.test.ts'])
+  })
+  it('rejects absolute and .. protectedPaths / protectedAllowNew', () => {
+    for (const key of ['protectedPaths', 'protectedAllowNew']) {
+      for (const bad of ['/x', 'C:\\x', '../x', 'a/../b', '']) {
+        expect(() => loopConfigSchema.parse({ ...base, [key]: [bad] })).toThrow()
+      }
+    }
+  })
+})

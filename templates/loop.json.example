@@ -17,6 +17,8 @@
   "pauseAfterIteration": false,
   "injectFailureContext": false,
   "notifyTelegram": true,
+  "protectedPaths": ["**/*.test.ts", "vitest.config.{ts,mts,js,mjs}", ".github/workflows/**"],
+  "protectedAllowNew": ["**/*.test.ts"],
   "verifyLogMode": "inline",
   "skillDisclosure": "index",
   "plugins": ["templates/agent-plugin.example"]

@@ -281,6 +281,8 @@ Legacy `loop.json` field `syncPostgres` maps to `syncOnSuccess`.
 | `reviewReproduceAgent` | `false` | Fresh KEEP/DROP session on gating blockers (needs `reviewReproduce`; uses primary `reviewRuntime`) |
 | `reviewSecondaryRuntime` | (unset) | Second residual judge (`cursor` \| `cline-pass` \| `cline` \| `opencode` \| `pi` \| `codex` \| `dsh` \| `muse` \| `claude`); unset = off |
 | `reviewSecondaryModel` | (default) | Model for secondary review (defaults per that runtime) |
+| `protectedPaths` | (unset) | Repo-relative globs of tests / test-runner config the worker may not change, e.g. `["**/*.test.ts", "vitest.config.{ts,mts,js,mjs}", ".github/workflows/**"]`. Edits are reverted, deletions recreated, new matching files removed, and the iteration fails with a `protected` message. Unset or `[]` = off. Globs support `**`, `*`, `?`, `{a,b}`; `*` never crosses `/`. No absolute paths or `..`. Prefer exact config names over `vitest.config.*`, which also matches Vitest's temporary `vitest.config.ts.timestamp-*.mjs`. The snapshot is the working tree at loop start, uncommitted edits included. |
+| `protectedAllowNew` | (unset) | Globs inside `protectedPaths` where **new** files are allowed, e.g. `["**/*.test.ts"]`. Files that existed at loop start stay protected. |
 | `trustConfig` | `false` | Mark this loop's shell commands as pre-reviewed (pairs with `--trust-config` gate). Only consulted in strict mode (`--require-trust-config`); by default untrusted commands warn and still run. |
 | `exportRunReport` | `true` | Write `run-report.md` when the loop finishes (report card + timeline) |
 | `exportTranscript` | `true` | Record tool events in `transcript.ndjson` and per-iteration tool counts in `log.ndjson` |

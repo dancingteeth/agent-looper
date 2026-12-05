@@ -1154,6 +1154,50 @@ describe('runAgentLoop', () => {
     expect(runIterationPrompt).toHaveBeenCalledTimes(1)
   })
 
+  describe('protectedPaths', () => {
+    let repo: string
+    beforeEach(() => {
+      repo = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-loop-prot-'))
+      fs.writeFileSync(path.join(repo, 'a.test.ts'), 'orig\n')
+    })
+
+    it('restores an edited protected file and fails the iteration with the protected message', async () => {
+      const { runIterationPrompt } = mockSession(
+        vi.fn().mockImplementation(async () => {
+          fs.writeFileSync(path.join(repo, 'a.test.ts'), 'gamed\n')
+          return { text: 'assistant ok' }
+        }),
+      )
+      mockedRunVerify.mockReturnValue(passVerify())
+      const result = await runAgentLoop({
+        ctx: { ...makeCtx(), repoRoot: repo },
+        bundle: makeBundle({ maxIterations: 1, stagnationThreshold: 0, protectedPaths: ['**/*.test.ts'] }),
+      })
+      expect(fs.readFileSync(path.join(repo, 'a.test.ts'), 'utf8')).toBe('orig\n')
+      expect(mockedRunVerify).not.toHaveBeenCalled()
+      expect(result.complete).toBe(false)
+      expect(result.lastVerify?.reason).toMatch(/protected/)
+      expect(result.lastVerify?.reason).toContain('a.test.ts')
+      expect(runIterationPrompt).toHaveBeenCalledTimes(1)
+    })
+
+    it('leaves behaviour unchanged when protectedPaths is unset', async () => {
+      mockSession(
+        vi.fn().mockImplementation(async () => {
+          fs.writeFileSync(path.join(repo, 'a.test.ts'), 'edited\n')
+          return { text: 'assistant ok' }
+        }),
+      )
+      mockedRunVerify.mockReturnValue(passVerify())
+      const result = await runAgentLoop({
+        ctx: { ...makeCtx(), repoRoot: repo },
+        bundle: makeBundle({ maxIterations: 1 }),
+      })
+      expect(result.complete).toBe(true)
+      expect(fs.readFileSync(path.join(repo, 'a.test.ts'), 'utf8')).toBe('edited\n')
+    })
+  })
+
   it('restores GOAL.md mutated during verify and does not treat that visit as pass', async () => {
     const goalPath = path.join(tmpLoopDir, 'GOAL.md')
     fs.writeFileSync(goalPath, 'frozen goal\n')

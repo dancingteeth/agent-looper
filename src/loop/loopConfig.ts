@@ -53,6 +53,15 @@ export function loopRuntimeFlagError(flag: string): string {
 
 export const loopVerifyModeSchema = z.enum(['command', 'skill']).default('command')
 
+function isRepoRelativeGlob(value: string): boolean {
+  if (value.startsWith('/') || value.startsWith('\\') || /^[A-Za-z]:[\\/]/.test(value)) return false
+  return !value.split(/[\\/]/).includes('..')
+}
+
+const protectedGlobSchema = z.string().trim().min(1).refine(isRepoRelativeGlob, {
+  message: 'must be a repo-relative glob (no absolute paths or .. segments)',
+})
+
 export const loopConfigSchema = loopExtensionFieldsSchema
   .extend({
     maxIterations: z.number().int().min(1).max(50).default(8),
@@ -71,6 +80,13 @@ export const loopConfigSchema = loopExtensionFieldsSchema
         }),
       )
       .optional(),
+    /**
+     * Repo-relative globs of tests/test-runner config the worker may not change. Edits are
+     * reverted and fail the iteration. Unset or [] = off.
+     */
+    protectedPaths: z.array(protectedGlobSchema).optional(),
+    /** Globs (within protectedPaths) where brand-new files are allowed; existing files stay protected. */
+    protectedAllowNew: z.array(protectedGlobSchema).optional(),
     /** Extra worker calls when deliverables are missing or empty (0–5). */
     deliverableNudges: z.number().int().min(0).max(5).default(2),
     /**

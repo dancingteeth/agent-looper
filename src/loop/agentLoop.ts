@@ -45,6 +45,14 @@ import {
   type FrozenFileSnapshot,
 } from './loopFrozenFiles.js'
 import {
+  protectedChangedFiles,
+  protectedPathsVerifyResult,
+  restoreProtectedPaths,
+  snapshotProtectedPaths,
+  withProtectedChanges,
+  type ProtectedSnapshot,
+} from './loopProtectedPaths.js'
+import {
   decideBaselineVerify,
   hasPriorIterations,
   shouldRunBaselineVerify,
@@ -287,6 +295,7 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
   let lastVerify: VerifyResult | null = null
   let setupResult: VerifyResult | undefined
   let frozenSnapshot: FrozenFileSnapshot[] = []
+  let protectedSnapshot: ProtectedSnapshot | null = null
   let iterations = 0
   let workerFaults = 0
   let reviewBlockers: string[] | undefined
@@ -447,6 +456,10 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
     const researchAbs = researchRelative ? path.join(repoRoot, researchRelative) : undefined
     const frozenExtras = researchAbs ? [researchAbs] : []
     frozenSnapshot = snapshotFrozenFiles(bundle.loopDir, repoRoot, frozenExtras)
+    protectedSnapshot = snapshotProtectedPaths(repoRoot, {
+      protectedPaths: config.protectedPaths,
+      protectedAllowNew: config.protectedAllowNew,
+    })
 
     const setupCommand = resolveLoopSetupCommand(bundle.loopDir, repoRoot, config.setup)
     if (setupCommand) {
@@ -469,6 +482,14 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
       }
       console.error(`[agent-loop] setup passed — ${setupResult.reason}`)
       frozenSnapshot = snapshotFrozenFiles(bundle.loopDir, repoRoot, frozenExtras)
+      protectedSnapshot = snapshotProtectedPaths(repoRoot, {
+        protectedPaths: config.protectedPaths,
+        protectedAllowNew: config.protectedAllowNew,
+      })
+    }
+    if (protectedSnapshot) {
+      const protectedLog = `[agent-loop] protected paths: ${protectedSnapshot.files.size} files protected (${protectedSnapshot.globs.join(', ')})`
+      console.error(protectedLog) // protected paths start-of-loop log
     }
 
     // Baseline control: a verify that is already green on the untouched repo cannot
@@ -487,6 +508,12 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
       if (frozenAfterBaseline.restored.length > 0) {
         console.error(
           `[agent-loop] frozen files restored after baseline verify: ${frozenAfterBaseline.restored.join(', ')}`,
+        )
+      }
+      const protectedAfterBaseline = restoreProtectedPaths(protectedSnapshot)
+      if (protectedChangedFiles(protectedAfterBaseline).length > 0) {
+        console.error(
+          `[agent-loop] protected paths restored after baseline verify: ${protectedChangedFiles(protectedAfterBaseline).join(', ')}`,
         )
       }
       // Red baseline logs "baseline verify red — ok" (from the decision); env failures continue.
@@ -568,6 +595,7 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
         verifyCommand: config.verify,
         deliverables: config.deliverables,
         plainTextToolCallWarning: previousWorkerPlainTextToolCalls,
+        protectedPaths: config.protectedPaths,
       })
 
       console.error(
@@ -763,11 +791,14 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
           await sleep(config.delayMs)
         }
         const frozenAfterWorker = restoreFrozenFiles(frozenSnapshot)
+        const protectedAfterWorker = restoreProtectedPaths(protectedSnapshot)
         emitPhase('VERIFY', i)
         const verifyStartedAt = Date.now()
         let verify: VerifyResult
         if (frozenAfterWorker.restored.length > 0) {
-          verify = frozenFilesVerifyResult(frozenAfterWorker.restored)
+          verify = withProtectedChanges(frozenFilesVerifyResult(frozenAfterWorker.restored), protectedAfterWorker)
+        } else if (protectedChangedFiles(protectedAfterWorker).length > 0) {
+          verify = protectedPathsVerifyResult(protectedAfterWorker)
         } else {
           verify = attachVerifyClass(
             config.verifyMode === 'skill'
@@ -787,6 +818,10 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
           const frozenAfterVerify = restoreFrozenFiles(frozenSnapshot)
           if (frozenAfterVerify.restored.length > 0) {
             verify = frozenFilesVerifyResult(frozenAfterVerify.restored)
+          }
+          const protectedAfterVerify = restoreProtectedPaths(protectedSnapshot)
+          if (protectedChangedFiles(protectedAfterVerify).length > 0) {
+            verify = protectedPathsVerifyResult(protectedAfterVerify)
           }
         }
         const iterationVerify = verify
@@ -1002,6 +1037,14 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
             verify = frozenFilesVerifyResult(frozenAfterFinalVerify.restored)
             finalVerify = undefined
           }
+          const protectedAfterFinalVerify = restoreProtectedPaths(protectedSnapshot)
+          if (protectedChangedFiles(protectedAfterFinalVerify).length > 0) {
+            console.error(
+              `[agent-loop] protected paths restored after final verify: ${protectedChangedFiles(protectedAfterFinalVerify).join(', ')}`,
+            )
+            verify = protectedPathsVerifyResult(protectedAfterFinalVerify)
+            finalVerify = undefined
+          }
         }
         iterationVerify = finalVerify ?? verify
         if (iterationVerify.complete && winner !== undefined) {
@@ -1135,13 +1178,19 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
       }
 
       const frozenAfterWorker = restoreFrozenFiles(frozenSnapshot)
+      const protectedAfterWorker = restoreProtectedPaths(protectedSnapshot)
       emitPhase('VERIFY', i)
       const verifyStartedAt = Date.now()
       if (frozenAfterWorker.restored.length > 0) {
         console.error(
           `[agent-loop] frozen files restored after worker: ${frozenAfterWorker.restored.join(', ')}`,
         )
-        verify = frozenFilesVerifyResult(frozenAfterWorker.restored)
+        verify = withProtectedChanges(frozenFilesVerifyResult(frozenAfterWorker.restored), protectedAfterWorker)
+      } else if (protectedChangedFiles(protectedAfterWorker).length > 0) {
+        console.error(
+          `[agent-loop] protected paths restored after worker: ${protectedChangedFiles(protectedAfterWorker).join(', ')}`,
+        )
+        verify = protectedPathsVerifyResult(protectedAfterWorker)
       } else {
         console.error(`[agent-loop] iteration ${i} — verify: ${config.verify}`)
         verify = attachVerifyClass(
@@ -1169,6 +1218,14 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
             `[agent-loop] frozen files restored after verify: ${frozenAfterVerify.restored.join(', ')}`,
           )
           verify = frozenFilesVerifyResult(frozenAfterVerify.restored)
+          finalVerify = undefined
+        }
+        const protectedAfterVerify = restoreProtectedPaths(protectedSnapshot)
+        if (protectedChangedFiles(protectedAfterVerify).length > 0) {
+          console.error(
+            `[agent-loop] protected paths restored after verify: ${protectedChangedFiles(protectedAfterVerify).join(', ')}`,
+          )
+          verify = protectedPathsVerifyResult(protectedAfterVerify)
           finalVerify = undefined
         }
       }

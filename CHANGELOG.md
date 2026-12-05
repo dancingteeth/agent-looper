@@ -12,6 +12,10 @@ Notable changes to `@dancingteeth/agent-looper`. Dates are UTC.
 
 ## Unreleased
 
+### New
+
+- **`protectedPaths` / `protectedAllowNew`: protect the repo's own tests and test-runner config.** Globs in `loop.json` (`**`, `*`, `?`, `{a,b}`) select repo files the worker cannot change: edits are reverted, deletions recreated, new matching files removed, and the iteration fails with a message naming the protected files. `protectedAllowNew` permits new files only; files that existed at loop start stay protected. Unset = off, no git calls.
+
 ### Changed
 
 - **Model catalog synced from models.dev.** New OpenCode Go rows include `hy4`, `hy4-flash`, `glm-5.4`, `kimi-k3.1-pro`, `minimax-m4`, `qwen4-max` and `step-5`; Cline Pass gains `kimi-k3.1-pro`, `minimax-m3.1-flash` and `muse-spark-1.3-contributor`. Delisted rows (among them `cline-pass/deepseek-v4-flash`, `opencode-go/glm-5.2`, `opencode-go/grok-4.6`, the 2.5/2.7 Kimi, MiMo and MiniMax rows and the old free previews) still run when pinned, but are unpriced: `$0` in reports, and budget caps reject them. Move `cline-pass/deepseek-v4-flash` to `cline-pass/deepseek-v4.1-flash`. `cline-pass/deepseek-v4-pro` list price drops to $0.66 / $1.98 per million.
