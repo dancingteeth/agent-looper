@@ -3,7 +3,7 @@ import { resolveStagnationPolicy } from './loopStagnationPolicy.js'
 import { loopConfigSchema } from './loopConfig.js'
 
 describe('resolveStagnationPolicy', () => {
-  const config = loopConfigSchema.parse({ verify: 'true', escalateAfterStagnation: 1 })
+  const config = loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', escalateAfterStagnation: 1 })
 
   it('escalates on first repeat when escalateAfterStagnation is 1', () => {
     const policy = resolveStagnationPolicy(config, 1)
@@ -18,7 +18,7 @@ describe('resolveStagnationPolicy', () => {
   })
 
   it('stallProbes defaults off — escalation unchanged', () => {
-    const withProbes = loopConfigSchema.parse({
+    const withProbes = loopConfigSchema.parse({ runtime: 'cursor',
       verify: 'true',
       escalateAfterStagnation: 2,
       stallProbes: true,
@@ -33,7 +33,7 @@ describe('resolveStagnationPolicy', () => {
   })
 
   it('stagnationThreshold 0 disables probes', () => {
-    const configZero = loopConfigSchema.parse({
+    const configZero = loopConfigSchema.parse({ runtime: 'cursor',
       verify: 'true',
       stagnationThreshold: 0,
       stallProbes: true,

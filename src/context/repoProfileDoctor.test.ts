@@ -41,7 +41,7 @@ describe('validateRepoProfile', () => {
       for (const name of ['current', 'old-gameable']) {
         const dir = path.join(repoRoot, '.cursor', 'loops', name)
         fs.mkdirSync(dir, { recursive: true })
-        fs.writeFileSync(path.join(dir, 'loop.json'), JSON.stringify({ verify: `bash .cursor/loops/${name}/verify.sh` }))
+        fs.writeFileSync(path.join(dir, 'loop.json'), JSON.stringify({ runtime: 'cursor', verify: `bash .cursor/loops/${name}/verify.sh` }))
         fs.writeFileSync(
           path.join(dir, 'verify.sh'),
           "#!/bin/sh\nTITLES='Compact Disc Player|Beige Desktop|Candybar Phone'\ngrep -qE \"$TITLES\" index.html\n",

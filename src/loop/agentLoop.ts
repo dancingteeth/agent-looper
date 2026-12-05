@@ -44,6 +44,11 @@ import {
   snapshotFrozenFiles,
   type FrozenFileSnapshot,
 } from './loopFrozenFiles.js'
+import {
+  decideBaselineVerify,
+  hasPriorIterations,
+  shouldRunBaselineVerify,
+} from './loopBaselineVerify.js'
 import { runVerifySkill } from './loopVerifySkill.js'
 import type { AgentRunResult } from '../agents/agentRunResult.js'
 import {
@@ -464,6 +469,40 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
       }
       console.error(`[agent-loop] setup passed — ${setupResult.reason}`)
       frozenSnapshot = snapshotFrozenFiles(bundle.loopDir, repoRoot, frozenExtras)
+    }
+
+    // Baseline control: a verify that is already green on the untouched repo cannot
+    // tell done from not done. Fresh runs only (no prior iteration log).
+    const resumed = hasPriorIterations(logPath)
+    if (
+      shouldRunBaselineVerify({
+        mode: config.baselineVerify,
+        resumed,
+        hasVerifyCommand: Boolean(config.verify),
+      })
+    ) {
+      console.error(`[agent-loop] baseline verify: ${config.verify}`)
+      const baseline = attachVerifyClass(runVerifyCommand(config.verify, repoRoot))
+      const frozenAfterBaseline = restoreFrozenFiles(frozenSnapshot)
+      if (frozenAfterBaseline.restored.length > 0) {
+        console.error(
+          `[agent-loop] frozen files restored after baseline verify: ${frozenAfterBaseline.restored.join(', ')}`,
+        )
+      }
+      // Red baseline logs "baseline verify red — ok" (from the decision); env failures continue.
+      const decision = decideBaselineVerify(config.baselineVerify, baseline)
+      if (decision.action === 'park') {
+        console.error(`[agent-loop] ${decision.reason}`)
+        return await finish({
+          complete: false,
+          iterations: 0,
+          completionReason: decision.reason,
+          lastVerify: baseline,
+          logPath,
+          status: 'waiting',
+        })
+      }
+      console.error(`[agent-loop] ${decision.log}`)
     }
 
     const session = agentSession ?? (await createLoopAgentSession(config, ctx))

@@ -51,13 +51,13 @@ describe('isConfinedDeliverablePath', () => {
   })
 
   it('loop.json parse rejects deliverables outside the repo', () => {
-    expect(() => loopConfigSchema.parse({ verify: 'true', deliverables: ['/tmp/x.md'] })).toThrow(
+    expect(() => loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', deliverables: ['/tmp/x.md'] })).toThrow(
       /repo-relative/,
     )
-    expect(() => loopConfigSchema.parse({ verify: 'true', deliverables: ['../x.md'] })).toThrow(
+    expect(() => loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', deliverables: ['../x.md'] })).toThrow(
       /repo-relative/,
     )
-    expect(loopConfigSchema.parse({ verify: 'true', deliverables: ['out/x.md'] }).deliverables).toEqual([
+    expect(loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', deliverables: ['out/x.md'] }).deliverables).toEqual([
       'out/x.md',
     ])
   })

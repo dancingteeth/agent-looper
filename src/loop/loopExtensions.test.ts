@@ -15,7 +15,7 @@ import { repoProfileSchema } from '../context/repoProfile.js'
 
 describe('loop extension schema', () => {
   it('accepts reserved extension fields on loop.json', () => {
-    const parsed = loopConfigSchema.parse({
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor',
       verify: 'pnpm test',
       smokeScripts: ['bash -n ops/publish.sh'],
       siblingRepos: [{ path: '../aeo-research-ingest', label: 'ingest' }],
@@ -49,7 +49,7 @@ describe('detectExternalVerifierPaths', () => {
 
 describe('validateLoopExtensionPreflight', () => {
   it('notes pending features and warns on missing sibling path', () => {
-    const config = loopConfigSchema.parse({
+    const config = loopConfigSchema.parse({ runtime: 'cursor',
       verify: 'pnpm test',
       smokeScripts: ['true'],
       siblingRepos: [{ path: '../definitely-missing-sibling-repo-xyz' }],
@@ -63,7 +63,7 @@ describe('validateLoopExtensionPreflight', () => {
   })
 
   it('does not treat sidecar verify logs as a reserved pending feature', () => {
-    const config = loopConfigSchema.parse({
+    const config = loopConfigSchema.parse({ runtime: 'cursor',
       verify: 'pnpm test',
       verifyLogMode: 'sidecar',
     })
@@ -94,7 +94,7 @@ describe('persistVerifyOutput sidecar', () => {
   })
 
   it('defaults verifyLogMode to sidecar', () => {
-    const parsed = loopConfigSchema.parse({ verify: 'pnpm test' })
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor', verify: 'pnpm test' })
     expect(parsed.verifyLogMode).toBe('sidecar')
   })
 

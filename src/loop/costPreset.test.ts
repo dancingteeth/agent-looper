@@ -428,3 +428,26 @@ describe('parseCostPresetsCatalog', () => {
     ).toThrow(/kebab-case/)
   })
 })
+
+describe('Cursor is not preferred', () => {
+  it('picks another detected cross-runtime judge before Cursor', () => {
+    const stack = resolveCostPreset(
+      'minmax',
+      detectionOf({ opencode: 'detected', codex: 'detected', cursor: 'detected' }),
+    )
+    expect(stack.runtime).toBe('opencode')
+    expect(stack.reviewRuntime).toBe('codex')
+    expect(stack.reviewModel).toBe(DEFAULT_CODEX_REVIEW_MODEL)
+  })
+
+  it('resolves a loop.json without runtime from detected runtimes, not Cursor', () => {
+    const config = parseLoopConfig({ verify: 'true' }, { detection: opencodeOnly })
+    expect(config.runtime).toBe('opencode')
+  })
+
+  it('refuses a loop.json without runtime when nothing is detected', () => {
+    expect(() => parseLoopConfig({ verify: 'true' }, { detection: emptyDetection() })).toThrow(
+      /sets no runtime and no costPreset/,
+    )
+  })
+})

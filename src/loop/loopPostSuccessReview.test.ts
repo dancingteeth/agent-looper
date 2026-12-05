@@ -61,7 +61,7 @@ function parsedReview(verdict: 'PASS' | 'ADVISORY' | 'BLOCKERS' | 'UNKNOWN', blo
 }
 
 function baseConfig(overrides: Record<string, unknown> = {}) {
-  return loopConfigSchema.parse({
+  return loopConfigSchema.parse({ runtime: 'cursor',
     verify: 'true',
     postQualityReview: true,
     reviewGate: true,

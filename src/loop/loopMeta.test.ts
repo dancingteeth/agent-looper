@@ -92,7 +92,7 @@ describe('runMetaLoop', () => {
       fs.writeFileSync(path.join(dir, 'GOAL.md'), VALID_GOAL)
       fs.writeFileSync(
         path.join(dir, 'loop.json'),
-        JSON.stringify({ verify: 'true', maxIterations: 2, postQualityReview: false }),
+        JSON.stringify({ runtime: 'cursor', verify: 'true', maxIterations: 2, postQualityReview: false }),
       )
     }
   })

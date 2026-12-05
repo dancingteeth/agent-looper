@@ -172,7 +172,7 @@ describe('reconstructAgentLoopResultFromLog', () => {
       'utf8',
     )
 
-    const config = parseLoopConfig({ verify: 'bash verify.sh', reviewGate: true })
+    const config = parseLoopConfig({ runtime: 'cursor', verify: 'bash verify.sh', reviewGate: true })
     const result = reconstructAgentLoopResultFromLog(logPath, { config })
     expect(result.complete).toBe(false)
     expect(result.status).toBe('continue')
@@ -220,7 +220,7 @@ describe('reconstructAgentLoopResultFromLog', () => {
       'utf8',
     )
 
-    const config = parseLoopConfig({
+    const config = parseLoopConfig({ runtime: 'cursor',
       verify: 'bash verify.sh',
       reviewGate: true,
       reviewGateHitl: true,
@@ -325,7 +325,7 @@ describe('buildRunReportMarkdown', () => {
       'utf8',
     )
 
-    const config = parseLoopConfig({ verify: 'bash verify.sh' })
+    const config = parseLoopConfig({ runtime: 'cursor', verify: 'bash verify.sh' })
     const report = buildRunReportMarkdown({
       ctx: minimalCtx(tmpDir),
       loopDir: tmpDir,
@@ -367,7 +367,7 @@ describe('buildRunReportMarkdown', () => {
       'utf8',
     )
 
-    const config = parseLoopConfig({ verify: 'true' })
+    const config = parseLoopConfig({ runtime: 'cursor', verify: 'true' })
     const { reportPath } = writeRunReportArtifacts({
       ctx: minimalCtx(tmpDir),
       loopDir: tmpDir,

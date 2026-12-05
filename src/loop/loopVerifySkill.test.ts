@@ -72,7 +72,7 @@ describe('runVerifySkill', () => {
     fs.writeFileSync(skillPath, '# verify skill')
     const marker = path.join(root, 'shell-ran.txt')
 
-    const config = loopConfigSchema.parse({
+    const config = loopConfigSchema.parse({ runtime: 'cursor',
       verify: `node -e "require('fs').writeFileSync('${marker.replace(/\\/g, '\\\\')}','1')"`,
       verifyMode: 'skill',
       verifySkill: 'VERIFY.skill.md',
@@ -97,7 +97,7 @@ describe('runVerifySkill', () => {
     fs.mkdirSync(loopDir)
     fs.writeFileSync(path.join(loopDir, 'VERIFY.skill.md'), '# verify skill')
 
-    const config = loopConfigSchema.parse({
+    const config = loopConfigSchema.parse({ runtime: 'cursor',
       verify: 'true',
       verifyMode: 'skill',
       verifySkill: 'VERIFY.skill.md',
@@ -123,7 +123,7 @@ describe('runVerifySkill', () => {
     fs.mkdirSync(loopDir)
     fs.writeFileSync(path.join(loopDir, 'VERIFY.skill.md'), '# verify skill')
 
-    const config = loopConfigSchema.parse({
+    const config = loopConfigSchema.parse({ runtime: 'cursor',
       verify: 'false',
       verifyMode: 'skill',
       verifySkill: 'VERIFY.skill.md',
@@ -177,12 +177,12 @@ describe('runVerifySkill', () => {
 
 describe('loopConfigSchema verifyMode', () => {
   it('defaults verifyMode to command', () => {
-    expect(loopConfigSchema.parse({ verify: 'true' }).verifyMode).toBe('command')
+    expect(loopConfigSchema.parse({ runtime: 'cursor', verify: 'true' }).verifyMode).toBe('command')
   })
 
   it('requires verifySkill when verifyMode is skill', () => {
     expect(() =>
-      loopConfigSchema.parse({
+      loopConfigSchema.parse({ runtime: 'cursor',
         verify: 'true',
         verifyMode: 'skill',
       }),
@@ -190,7 +190,7 @@ describe('loopConfigSchema verifyMode', () => {
   })
 
   it('accepts skill mode with verifySkill', () => {
-    const parsed = loopConfigSchema.parse({
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor',
       verify: 'true',
       verifyMode: 'skill',
       verifySkill: '.cursor/loops/example/VERIFY.skill.md',

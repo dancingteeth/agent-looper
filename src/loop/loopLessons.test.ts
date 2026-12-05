@@ -98,7 +98,7 @@ describe('loopLessons', () => {
   }
 
   it('is opt-in: lessons defaults to false', () => {
-    expect(loopConfigSchema.parse({ verify: 'bash verify.sh' }).lessons).toBe(false)
+    expect(loopConfigSchema.parse({ runtime: 'cursor', verify: 'bash verify.sh' }).lessons).toBe(false)
   })
 
   it('picks the failing step and FAIL line of a [verify] N — step script, not the toolchain banner', () => {

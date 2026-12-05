@@ -401,7 +401,9 @@ describe('importImprovePlans (end to end)', () => {
     expect(
       resolveBatchLoopDir('improve-001-helper', path.join(repo, '.cursor/loops/improve-batch'), repo),
     ).toBe(path.join(repo, '.cursor/loops/improve-001-helper'))
-    const bundle = loadLoopBundle(path.join(repo, '.cursor/loops/improve-001-helper'))
+    const bundle = loadLoopBundle(path.join(repo, '.cursor/loops/improve-001-helper'), {
+      defaults: { runtime: 'opencode' },
+    })
     expect(bundle.config).toMatchObject({ maxIterations: 4, reviewGate: true })
   }, E2E_TIMEOUT_MS)
 })

@@ -15,7 +15,7 @@ Repo-agnostic fix-until-green agent loop (`@dancingteeth/agent-looper`).
 - Do not edit `GOAL.md` mid-loop. The harness restores `GOAL.md`, `verify.sh`, `loop.json`, and `RESEARCH.md` if a worker edits them.
 - `agent-loop-prompt` scaffold uses the **judge** (`reviewRuntime` / `reviewModel`), not the worker, to write `GOAL.md` + `verify.sh`. Freeze lint rejects gameable `verify.sh` greps (title `A|B|C` ORs, single-line `"[^"]+"` extractors).
 - Taskwarrior: use **UUID** in `GOAL.md` / `loop.json` (`taskwarriorUuid`) when linking a TW goal task — never numeric ID alone.
-- Dogfood: `costPreset` **minmax** (Hy3 worker + Grok judge when OpenCode Go and Cursor are both installed; Composer + Grok on Cursor-only). Not Cursor Auto / build.
+- Dogfood: Hy3 worker (OpenCode Go) + Claude Opus judge. No Cursor runtime anywhere (worker, judge or secondary).
 - Runtime SDKs / PATH CLIs: [docs/runtime-map.md](docs/runtime-map.md). Primary judge can use any shipped runtime via `reviewRuntime`.
 - **Prompt diet on model bumps:** when upgrading worker/judge models, *delete* deterministic instructions from `AGENTS.md`, skills, and loop prompts before adding new ones. Stronger models need fewer hard rules (Claude Code cut ~80% of system prompt for this reason). Same for `REVIEWS.md` Project-specific laws: retire ones the worker stops failing.
 - `AGENTS.md` = worker runtime; `REVIEWS.md` = judge standard — do not conflate (see `templates/REVIEWS.md`).

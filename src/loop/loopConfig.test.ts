@@ -16,8 +16,28 @@ import {
 } from './loopConfig.js'
 
 describe('loopConfigSchema', () => {
+  it('defaults baselineVerify to park', () => {
+    expect(loopConfigSchema.parse({ runtime: 'cursor', verify: 'true' }).baselineVerify).toBe('park')
+  })
+
+  it('accepts baselineVerify park', () => {
+    expect(loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', baselineVerify: 'park' }).baselineVerify).toBe('park')
+  })
+
+  it('accepts baselineVerify warn', () => {
+    expect(loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', baselineVerify: 'warn' }).baselineVerify).toBe('warn')
+  })
+
+  it('accepts baselineVerify off', () => {
+    expect(loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', baselineVerify: 'off' }).baselineVerify).toBe('off')
+  })
+
+  it('rejects an unknown baselineVerify value', () => {
+    expect(() => loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', baselineVerify: 'maybe' })).toThrow()
+  })
+
   it('applies defaults', () => {
-    const parsed = loopConfigSchema.parse({ verify: 'true' })
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor', verify: 'true' })
     expect(parsed.maxIterations).toBe(8)
     expect(parsed.maxConsecutiveTransientAgentErrors).toBe(3)
     expect(parsed.delayMs).toBe(1500)
@@ -27,7 +47,7 @@ describe('loopConfigSchema', () => {
   })
 
   it('accepts an optional setup command', () => {
-    const parsed = loopConfigSchema.parse({
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor',
       verify: 'true',
       setup: 'pnpm install --frozen-lockfile',
     })
@@ -35,7 +55,7 @@ describe('loopConfigSchema', () => {
   })
 
   it('accepts an optional research path', () => {
-    const parsed = loopConfigSchema.parse({
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor',
       verify: 'true',
       research: 'RESEARCH.md',
     })
@@ -43,17 +63,17 @@ describe('loopConfigSchema', () => {
   })
 
   it('defaults syncOnSuccess to true', () => {
-    const parsed = loopConfigSchema.parse({ verify: 'true' })
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor', verify: 'true' })
     expect(parsed.syncOnSuccess).toBe(true)
   })
 
   it('accepts legacy syncPostgres alias', () => {
-    const parsed = parseLoopConfig({ verify: 'true', syncPostgres: false })
+    const parsed = parseLoopConfig({ runtime: 'cursor', verify: 'true', syncPostgres: false })
     expect(parsed.syncOnSuccess).toBe(false)
   })
 
   it('accepts taskwarriorProject override', () => {
-    const parsed = loopConfigSchema.parse({
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor',
       verify: 'true',
       taskwarriorProject: 'zwook',
     })
@@ -208,7 +228,7 @@ describe('loopConfigSchema', () => {
   })
 
   it('accepts optional hitlCheck', () => {
-    const parsed = loopConfigSchema.parse({
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor',
       verify: 'true',
       hitlCheck: 'affiliate hub ref capture',
     })
@@ -217,7 +237,7 @@ describe('loopConfigSchema', () => {
 
   it('rejects empty hitlCheck', () => {
     expect(() =>
-      loopConfigSchema.parse({
+      loopConfigSchema.parse({ runtime: 'cursor',
         verify: 'true',
         hitlCheck: '   ',
       }),
@@ -225,20 +245,20 @@ describe('loopConfigSchema', () => {
   })
 
   it('defaults stagnationThreshold to 3', () => {
-    const parsed = loopConfigSchema.parse({ verify: 'true' })
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor', verify: 'true' })
     expect(parsed.stagnationThreshold).toBe(3)
   })
 
   it('accepts a positive maxCostUsd and leaves it undefined when omitted', () => {
-    expect(loopConfigSchema.parse({ verify: 'true' }).maxCostUsd).toBeUndefined()
-    const parsed = loopConfigSchema.parse({ verify: 'true', maxCostUsd: 12.5 })
+    expect(loopConfigSchema.parse({ runtime: 'cursor', verify: 'true' }).maxCostUsd).toBeUndefined()
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', maxCostUsd: 12.5 })
     expect(parsed.maxCostUsd).toBe(12.5)
   })
 
   it('rejects zero or negative maxCostUsd', () => {
-    expect(() => loopConfigSchema.parse({ verify: 'true', maxCostUsd: 0 })).toThrow()
-    expect(() => loopConfigSchema.parse({ verify: 'true', maxCostUsd: -1 })).toThrow()
-    expect(() => loopConfigSchema.parse({ verify: 'true', maxCostUsd: '10' })).toThrow()
+    expect(() => loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', maxCostUsd: 0 })).toThrow()
+    expect(() => loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', maxCostUsd: -1 })).toThrow()
+    expect(() => loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', maxCostUsd: '10' })).toThrow()
   })
 
   it('accepts reasoningEffort and escalateReasoningEffort for cline-pass', () => {
@@ -254,25 +274,25 @@ describe('loopConfigSchema', () => {
 
   it('rejects unknown reasoningEffort value', () => {
     expect(() =>
-      loopConfigSchema.parse({ verify: 'true', reasoningEffort: 'ultra' }),
+      loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', reasoningEffort: 'ultra' }),
     ).toThrow()
   })
 
   it('defaults reviewGate to false and maxReviewCycles to 2', () => {
-    const parsed = loopConfigSchema.parse({ verify: 'true' })
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor', verify: 'true' })
     expect(parsed.reviewGate).toBe(false)
     expect(parsed.maxReviewCycles).toBe(2)
   })
 
   it('defaults mode to forward and pauseAfterIteration to false', () => {
-    const parsed = loopConfigSchema.parse({ verify: 'true' })
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor', verify: 'true' })
     expect(parsed.mode).toBe('forward')
     expect(parsed.pauseAfterIteration).toBe(false)
     expect(parsed.injectFailureContext).toBe(false)
   })
 
   it('accepts reverse mode and injectFailureContext', () => {
-    const parsed = loopConfigSchema.parse({
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor',
       verify: 'true',
       mode: 'reverse',
       injectFailureContext: true,
@@ -284,7 +304,7 @@ describe('loopConfigSchema', () => {
   })
 
   it('accepts reviewGate and maxReviewCycles overrides', () => {
-    const parsed = loopConfigSchema.parse({
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor',
       verify: 'true',
       reviewGate: true,
       maxReviewCycles: 3,
@@ -294,29 +314,29 @@ describe('loopConfigSchema', () => {
   })
 
   it('defaults reviewGateHitl to false and accepts it', () => {
-    expect(loopConfigSchema.parse({ verify: 'true' }).reviewGateHitl).toBe(false)
+    expect(loopConfigSchema.parse({ runtime: 'cursor', verify: 'true' }).reviewGateHitl).toBe(false)
     expect(
-      loopConfigSchema.parse({ verify: 'true', reviewGateHitl: true }).reviewGateHitl,
+      loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', reviewGateHitl: true }).reviewGateHitl,
     ).toBe(true)
   })
 
   it('defaults reviewReproduce to false and accepts it', () => {
-    expect(loopConfigSchema.parse({ verify: 'true' }).reviewReproduce).toBe(false)
+    expect(loopConfigSchema.parse({ runtime: 'cursor', verify: 'true' }).reviewReproduce).toBe(false)
     expect(
-      loopConfigSchema.parse({ verify: 'true', reviewReproduce: true }).reviewReproduce,
+      loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', reviewReproduce: true }).reviewReproduce,
     ).toBe(true)
   })
 
   it('defaults reviewReproduceAgent to false and accepts it', () => {
-    expect(loopConfigSchema.parse({ verify: 'true' }).reviewReproduceAgent).toBe(false)
+    expect(loopConfigSchema.parse({ runtime: 'cursor', verify: 'true' }).reviewReproduceAgent).toBe(false)
     expect(
-      loopConfigSchema.parse({ verify: 'true', reviewReproduceAgent: true }).reviewReproduceAgent,
+      loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', reviewReproduceAgent: true }).reviewReproduceAgent,
     ).toBe(true)
   })
 
   it('leaves reviewSecondaryRuntime unset by default and accepts any review runtime', () => {
-    expect(loopConfigSchema.parse({ verify: 'true' }).reviewSecondaryRuntime).toBeUndefined()
-    const parsed = loopConfigSchema.parse({
+    expect(loopConfigSchema.parse({ runtime: 'cursor', verify: 'true' }).reviewSecondaryRuntime).toBeUndefined()
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor',
       verify: 'true',
       reviewSecondaryRuntime: 'cline-pass',
       reviewSecondaryModel: 'cline-pass/deepseek-v4-flash',
@@ -324,16 +344,16 @@ describe('loopConfigSchema', () => {
     expect(parsed.reviewSecondaryRuntime).toBe('cline-pass')
     expect(parsed.reviewSecondaryModel).toBe('cline-pass/deepseek-v4-flash')
     expect(
-      loopConfigSchema.parse({ verify: 'true', reviewSecondaryRuntime: 'cursor' }).reviewSecondaryRuntime,
+      loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', reviewSecondaryRuntime: 'cursor' }).reviewSecondaryRuntime,
     ).toBe('cursor')
     expect(
-      loopConfigSchema.parse({ verify: 'true', reviewSecondaryRuntime: 'dsh' }).reviewSecondaryRuntime,
+      loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', reviewSecondaryRuntime: 'dsh' }).reviewSecondaryRuntime,
     ).toBe('dsh')
   })
 
   it('rejects ClinePass slug for cline secondary runtime', () => {
     expect(() =>
-      loopConfigSchema.parse({
+      loopConfigSchema.parse({ runtime: 'cursor',
         verify: 'true',
         reviewSecondaryRuntime: 'cline',
         reviewSecondaryModel: 'cline-pass/deepseek-v4-flash',
@@ -343,6 +363,7 @@ describe('loopConfigSchema', () => {
 
   it('puts invalid reviewSecondaryModel on Zod path reviewSecondaryModel', () => {
     const result = loopConfigSchema.safeParse({
+      runtime: 'cursor',
       verify: 'true',
       reviewSecondaryRuntime: 'cline',
       reviewSecondaryModel: 'cline-pass/deepseek-v4-flash',
@@ -353,31 +374,31 @@ describe('loopConfigSchema', () => {
   })
 
   it('defaults unparseableReviewRetries to 2 and reviewBlockerRecheck to true', () => {
-    const parsed = loopConfigSchema.parse({ verify: 'true' })
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor', verify: 'true' })
     expect(parsed.unparseableReviewRetries).toBe(2)
     expect(parsed.reviewBlockerRecheck).toBe(true)
   })
 
   it('defaults exportRunReport and exportTranscript to true', () => {
-    const parsed = loopConfigSchema.parse({ verify: 'true' })
+    const parsed = loopConfigSchema.parse({ runtime: 'cursor', verify: 'true' })
     expect(parsed.exportRunReport).toBe(true)
     expect(parsed.exportTranscript).toBe(true)
   })
 
   it('rejects unparseableReviewRetries outside 1..5', () => {
-    expect(() => loopConfigSchema.parse({ verify: 'true', unparseableReviewRetries: 0 })).toThrow()
-    expect(() => loopConfigSchema.parse({ verify: 'true', unparseableReviewRetries: 6 })).toThrow()
+    expect(() => loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', unparseableReviewRetries: 0 })).toThrow()
+    expect(() => loopConfigSchema.parse({ runtime: 'cursor', verify: 'true', unparseableReviewRetries: 6 })).toThrow()
   })
 
   it('rejects maxReviewCycles outside 1..5', () => {
     expect(() =>
-      loopConfigSchema.parse({
+      loopConfigSchema.parse({ runtime: 'cursor',
         verify: 'true',
         maxReviewCycles: 0,
       }),
     ).toThrow()
     expect(() =>
-      loopConfigSchema.parse({
+      loopConfigSchema.parse({ runtime: 'cursor',
         verify: 'true',
         maxReviewCycles: 6,
       }),
@@ -386,7 +407,7 @@ describe('loopConfigSchema', () => {
 
   it('rejects numeric taskwarriorUuid', () => {
     expect(() =>
-      loopConfigSchema.parse({
+      loopConfigSchema.parse({ runtime: 'cursor',
         verify: 'true',
         taskwarriorUuid: '217',
       }),
@@ -395,7 +416,7 @@ describe('loopConfigSchema', () => {
 
   it('rejects taskwarriorProject with spaces', () => {
     expect(() =>
-      loopConfigSchema.parse({
+      loopConfigSchema.parse({ runtime: 'cursor',
         verify: 'true',
         taskwarriorProject: 'my project',
       }),
@@ -441,7 +462,7 @@ describe('loopConfigSchema', () => {
 
 describe('mergeLoopConfig', () => {
   it('overrides verify from CLI', () => {
-    const base = loopConfigSchema.parse({ verify: 'echo a', maxIterations: 3 })
+    const base = loopConfigSchema.parse({ runtime: 'cursor', verify: 'echo a', maxIterations: 3 })
     const merged = mergeLoopConfig(base, { verify: 'echo b' })
     expect(merged.verify).toBe('echo b')
     expect(merged.maxIterations).toBe(3)

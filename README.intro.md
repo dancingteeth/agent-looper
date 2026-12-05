@@ -77,7 +77,7 @@ flowchart LR
 | --- | --- | --- |
 | **Worker** | Coding agent via `runtime` (pluggable agent SDK) | Implement / fix toward `GOAL.md`. **New session every iteration** — progress lives in git + files, not chat memory. |
 | **Verifier** | Your shell command (`verify.sh`) | The only thing that can say “complete.” Exit `0` = green. Not vibes. |
-| **Judge** | Same agent families on `reviewRuntime` (default **cursor**) | After verify passes, write `review.md`. With `reviewGate`, only **error + impact** findings reopen the worker. |
+| **Judge** | Same agent families on `reviewRuntime` (default: the worker's runtime) | After verify passes, write `review.md`. With `reviewGate`, only **error + impact** findings reopen the worker. |
 | **You** | Human | Write the goal and the verify script. Escalate when the gate is stuck (`reviewGateHitl` / HITL checkpoints — [`docs/hitl-providers.md`](./docs/hitl-providers.md)). |
 
 The worker **is** the loop. The harness around it is a small **graph** so the author of
@@ -133,7 +133,7 @@ To keep the judge off Cursor quota, set `reviewRuntime` to a peer you already pa
 | **Cheap worker, stronger judge** | Most tokens are “edit until green.” Spend on Composer/DeepSeek for that; use Grok (or secondary Cline) when verify already passed. |
 | **Impact-severity gating** | Stops “docs tone” findings from burning another $0.50 iteration. |
 | **Reproduce filters (opt-in)** | Drops confabulated blockers that don’t cite real changed paths / evidence. |
-| **Secondary Cline judge (opt-in)** | Same-family under-flagging insurance — off by default so Cursor-only stays simple. |
+| **Secondary Cline judge (opt-in)** | Same-family under-flagging insurance — off by default. |
 | **Monolithic loop** | One repo, one process, one `GOAL.md`. Batches and meta-review are separate tools, not a mesh inside every run. |
 
 If a README promises “autonomous digital employees,” walk away. This one promises: **green verify, bounded spend, inspectable logs.**
@@ -188,7 +188,7 @@ A full snapshot (what the wizard also writes to `--out`) looks like:
 }
 ```
 
-Omit `reviewRuntime` to keep the default Cursor judge. For a cheap BYOK stack set `"reviewRuntime": "pi"` (or `"opencode"` with an explicit `reviewModel` for non-Go providers) — see [`docs/runtime-map.md`](./docs/runtime-map.md#judge-presets-reviewruntime--reviewmodel).
+Omit `reviewRuntime` to judge on the worker's runtime. For a cheap BYOK stack set `"reviewRuntime": "pi"` (or `"opencode"` with an explicit `reviewModel` for non-Go providers) — see [`docs/runtime-map.md`](./docs/runtime-map.md#judge-presets-reviewruntime--reviewmodel).
 
 `postQualityReview: "auto"` (the default) runs the judge only when inferred risk is **not low** — docs/harness-only loops skip review and save judge tokens. Set `"postQualityReview": true` when you always want `review.md`.
 

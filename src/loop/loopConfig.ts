@@ -4,7 +4,6 @@ import { z } from 'zod'
 import { isConfinedDeliverablePath } from './loopDeliverables.js'
 import {
   AgentModelError,
-  LOOP_RUNTIME_CURSOR,
   LOOP_RUNTIME_VALUES,
   LOOP_REASONING_EFFORTS,
   clearIncompatibleAgentFieldsOnRuntimeSwitch,
@@ -84,7 +83,13 @@ export const loopConfigSchema = loopExtensionFieldsSchema
     /** Path to VERIFY.skill.md — required when verifyMode is skill (loop dir or repo root). */
     verifySkill: z.string().trim().min(1).optional(),
     finalVerify: z.string().optional(),
-    runtime: loopRuntimeSchema.default(LOOP_RUNTIME_CURSOR),
+    /**
+     * Run verify once before iteration 1 on fresh runs. park = a green baseline parks the
+     * loop as `waiting` (verify cannot tell done from not done); warn = log and continue;
+     * off = skip the baseline run.
+     */
+    baselineVerify: z.enum(['park', 'warn', 'off']).default('park'),
+    runtime: loopRuntimeSchema,
     /**
      * Named worker/judge stack. Built-in names (minmax|balanced|cursor) bind from
      * detection; user names resolve from the repo profile `costPresets` map. The
@@ -260,16 +265,33 @@ export type ParseLoopConfigOptions = {
   costPresets?: UserCostPresetMap
 }
 
+/**
+ * No `runtime` and no `costPreset` → pick from detected runtimes (minmax ladder) instead of a
+ * hardcoded runtime. No detected runtime → parse fails and says to set `runtime`.
+ */
+function withImplicitPreset(raw: unknown): unknown {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return raw
+  const record = raw as Record<string, unknown>
+  if (record.runtime !== undefined || record.costPreset !== undefined) return raw
+  return { ...record, costPreset: 'minmax' }
+}
+
 export function parseLoopConfig(raw: unknown, options?: ParseLoopConfigOptions): LoopConfig {
   const migrated = migrateLegacySyncPostgres(raw)
   const costPresets =
     options?.costPresets !== undefined ? parseCostPresetsCatalog(options.costPresets) : undefined
 
-  const withPreset = applyCostPreset(
-    migrated,
-    options?.detection ?? emptyDetection(),
-    costPresets,
-  )
+  const implicit = withImplicitPreset(migrated)
+  let withPreset: unknown
+  try {
+    withPreset = applyCostPreset(implicit, options?.detection ?? emptyDetection(), costPresets)
+  } catch (error) {
+    if (implicit === migrated) throw error
+    throw new Error(
+      'loop.json sets no runtime and no costPreset, and no worker runtime was detected on this machine. ' +
+        'Set "runtime" (and "model") in loop.json, or install a runtime and run agent-check.',
+    )
+  }
 
   const presetName = (withPreset as Record<string, unknown>).costPreset
   if (typeof presetName === 'string') {

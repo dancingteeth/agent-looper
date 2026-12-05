@@ -6,6 +6,7 @@
   "reasoningEscalationStep": 1,
   "maxIterations": 8,
   "verify": "bash .cursor/loops/example-fix/verify.sh",
+  "baselineVerify": "park",
   "postQualityReview": "auto",
   "reviewRisk": "auto",
   "reviewGate": false,

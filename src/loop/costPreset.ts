@@ -158,7 +158,6 @@ const WORKER_LADDER: readonly WorkerRow[] = [
 ]
 
 const JUDGE_LADDER: readonly JudgeRow[] = [
-  { probe: 'cursor', runtime: LOOP_RUNTIME_CURSOR, model: CURSOR_REVIEW_MODEL },
   { probe: 'dsh', runtime: LOOP_RUNTIME_DSH, model: DEFAULT_DSH_REVIEW_MODEL },
   {
     probe: 'opencode',
@@ -172,6 +171,7 @@ const JUDGE_LADDER: readonly JudgeRow[] = [
     model: DEFAULT_CLINE_PASS_ESCALATE_MODEL,
   },
   { probe: 'pi', runtime: LOOP_RUNTIME_PI, model: DEFAULT_PI_ESCALATE_MODEL },
+  { probe: 'cursor', runtime: LOOP_RUNTIME_CURSOR, model: CURSOR_REVIEW_MODEL },
 ]
 
 export function shortModelName(slug: string): string {
@@ -201,11 +201,7 @@ function pickJudge(
   workerRuntime: LoopRuntime,
   detection: DetectionResult,
 ): Pick<CostPresetStack, 'reviewRuntime' | 'reviewModel'> {
-  if (isRuntimeDetected(detection, 'cursor')) {
-    return { reviewRuntime: LOOP_RUNTIME_CURSOR, reviewModel: CURSOR_REVIEW_MODEL }
-  }
   for (const row of JUDGE_LADDER) {
-    if (row.probe === 'cursor') continue
     if (!isRuntimeDetected(detection, row.probe)) continue
     if (row.runtime === workerRuntime) continue
     return { reviewRuntime: row.runtime, reviewModel: row.model }

@@ -106,7 +106,7 @@ function makeCtx(syncCommand: string | null = null) {
 }
 
 function makeBundle(overrides: Record<string, unknown> = {}) {
-  const config = loopConfigSchema.parse({
+  const config = loopConfigSchema.parse({ runtime: 'cursor',
     verify: 'true',
     maxIterations: 3,
     delayMs: 0,
@@ -114,6 +114,7 @@ function makeBundle(overrides: Record<string, unknown> = {}) {
     syncOnSuccess: false,
     stagnationThreshold: 3,
     exportPack: false,
+    baselineVerify: 'off',
     ...overrides,
   })
   return {
@@ -162,6 +163,84 @@ describe('runAgentLoop', () => {
       shortSha: 'abc1234',
       diffStat: '',
       statusPorcelain: '',
+    })
+  })
+
+  describe('baselineVerify', () => {
+    it('parks waiting on a green baseline without invoking the worker', async () => {
+      const { runIterationPrompt } = mockSession()
+      mockedRunVerify.mockReturnValue(passVerify())
+
+      const result = await runAgentLoop({
+        ctx: makeCtx(),
+        bundle: makeBundle({ baselineVerify: 'park' }),
+      })
+
+      expect(result.complete).toBe(false)
+      expect(result.status).toBe('waiting')
+      expect(result.iterations).toBe(0)
+      expect(result.completionReason).toMatch(/untouched baseline/)
+      expect(runIterationPrompt).not.toHaveBeenCalled()
+      expect(mockedRunVerify).toHaveBeenCalledTimes(1)
+    })
+
+    it('proceeds to the worker on a red baseline', async () => {
+      const { runIterationPrompt } = mockSession()
+      mockedRunVerify.mockReturnValueOnce(failVerify()).mockReturnValue(passVerify())
+
+      const result = await runAgentLoop({
+        ctx: makeCtx(),
+        bundle: makeBundle({ baselineVerify: 'park' }),
+      })
+
+      expect(result.complete).toBe(true)
+      expect(runIterationPrompt).toHaveBeenCalledTimes(1)
+      expect(mockedRunVerify).toHaveBeenCalledTimes(2)
+    })
+
+    it('baselineVerify warn proceeds on a green baseline', async () => {
+      const { runIterationPrompt } = mockSession()
+      mockedRunVerify.mockReturnValue(passVerify())
+
+      const result = await runAgentLoop({
+        ctx: makeCtx(),
+        bundle: makeBundle({ baselineVerify: 'warn' }),
+      })
+
+      expect(result.complete).toBe(true)
+      expect(runIterationPrompt).toHaveBeenCalledTimes(1)
+      expect(mockedRunVerify).toHaveBeenCalledTimes(2)
+    })
+
+    it('baselineVerify off skips the baseline verify call', async () => {
+      mockSession()
+      mockedRunVerify.mockReturnValue(passVerify())
+
+      const result = await runAgentLoop({
+        ctx: makeCtx(),
+        bundle: makeBundle({ baselineVerify: 'off' }),
+      })
+
+      expect(result.complete).toBe(true)
+      expect(mockedRunVerify).toHaveBeenCalledTimes(1)
+    })
+
+    it('skips the baseline check on a resumed run', async () => {
+      const { runIterationPrompt } = mockSession()
+      mockedRunVerify.mockReturnValue(passVerify())
+      fs.writeFileSync(
+        path.join(tmpLoopDir, 'log.ndjson'),
+        JSON.stringify({ iteration: 1, verify: failVerify() }) + '\n',
+      )
+
+      const result = await runAgentLoop({
+        ctx: makeCtx(),
+        bundle: makeBundle({ baselineVerify: 'park' }),
+      })
+
+      expect(result.complete).toBe(true)
+      expect(runIterationPrompt).toHaveBeenCalledTimes(1)
+      expect(mockedRunVerify).toHaveBeenCalledTimes(1)
     })
   })
 

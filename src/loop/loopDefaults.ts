@@ -87,7 +87,7 @@ export function reconcileLoopDefaults(
 
   const merged: Record<string, unknown> = { ...defaults, ...loopJson }
   const warnings: string[] = []
-  const workerRuntime = winningRuntime(merged, 'runtime', LOOP_RUNTIME_CURSOR)
+  const workerRuntime = winningRuntime(merged, 'runtime')
   if (workerRuntime === undefined) {
     return { merged, warnings }
   }
@@ -121,7 +121,7 @@ export function reconcileLoopDefaults(
     delete merged.escalateModel
   }
 
-  const reviewRuntime = winningRuntime(merged, 'reviewRuntime', LOOP_RUNTIME_CURSOR)
+  const reviewRuntime = winningRuntime(merged, 'reviewRuntime', workerRuntime)
   if (reviewRuntime !== undefined) {
     const reviewModel = merged.reviewModel
     if (

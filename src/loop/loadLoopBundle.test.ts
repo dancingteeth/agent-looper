@@ -34,7 +34,7 @@ function writeLoopDir(options?: {
   if (options?.includeConfig !== false) {
     fs.writeFileSync(
       path.join(dir, 'loop.json'),
-      JSON.stringify(options?.loopJson ?? { verify: 'true', delayMs: 0 }),
+      JSON.stringify(options?.loopJson ?? { runtime: 'cursor', verify: 'true', delayMs: 0 }),
       'utf8',
     )
   }

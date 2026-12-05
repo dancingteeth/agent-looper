@@ -61,7 +61,7 @@ function tmpDir(prefix: string): string {
 
 function writeLoopBundle(
   repo: string,
-  loopJson: Record<string, unknown> = { verify: 'bash verify.sh' },
+  loopJson: Record<string, unknown> = { runtime: 'cursor', verify: 'bash verify.sh' },
 ): string {
   const loopDir = path.join(repo, '.cursor', 'loops', 'x')
   fs.mkdirSync(loopDir, { recursive: true })
@@ -133,7 +133,7 @@ describe('promptFlow helpers', () => {
 
   it('reads preview from loop.json', () => {
     const repo = tmpDir('agent-loop-prompt-repo-')
-    const loopDir = writeLoopBundle(repo, { verify: 'bash verify.sh', preview: 'pnpm dev' })
+    const loopDir = writeLoopBundle(repo, { runtime: 'cursor', verify: 'bash verify.sh', preview: 'pnpm dev' })
     const snap = readDraftSnapshot(loopDir)
     expect(snap.preview).toBe('pnpm dev')
     expect(snap.verifyCommand).toBe('bash verify.sh')
@@ -203,7 +203,7 @@ describe('executePromptFlow', () => {
 
   it('spawns preview after a successful run', async () => {
     const repo = tmpDir('agent-loop-prompt-preview-')
-    const loopDir = writeLoopBundle(repo, { verify: 'bash verify.sh', preview: 'pnpm preview' })
+    const loopDir = writeLoopBundle(repo, { runtime: 'cursor', verify: 'bash verify.sh', preview: 'pnpm preview' })
     mockRunChild(loopDir)
     waitForChildExit.mockResolvedValue(0)
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -225,7 +225,7 @@ describe('executePromptFlow', () => {
 
   it('does not spawn preview after a failed run', async () => {
     const repo = tmpDir('agent-loop-prompt-preview-fail-')
-    const loopDir = writeLoopBundle(repo, { verify: 'bash verify.sh', preview: 'pnpm preview' })
+    const loopDir = writeLoopBundle(repo, { runtime: 'cursor', verify: 'bash verify.sh', preview: 'pnpm preview' })
     mockRunChild(loopDir)
     waitForChildExit.mockResolvedValue(1)
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -246,7 +246,7 @@ describe('executePromptFlow', () => {
 
   it('skips preview spawn when require-trust is on and untrusted', async () => {
     const repo = tmpDir('agent-loop-prompt-preview-trust-')
-    const loopDir = writeLoopBundle(repo, { verify: 'bash verify.sh', preview: 'pnpm preview' })
+    const loopDir = writeLoopBundle(repo, { runtime: 'cursor', verify: 'bash verify.sh', preview: 'pnpm preview' })
     mockRunChild(loopDir)
     waitForChildExit.mockResolvedValue(0)
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})

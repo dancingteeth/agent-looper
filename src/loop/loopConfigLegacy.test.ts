@@ -5,7 +5,7 @@ import { parseLoopConfig } from './loopConfig.js'
 
 describe('migrateLegacySyncPostgres', () => {
   it('rewrites syncPostgres to syncOnSuccess for loop config', () => {
-    const parsed = parseLoopConfig(migrateLegacySyncPostgres({ verify: 'true', syncPostgres: false }))
+    const parsed = parseLoopConfig(migrateLegacySyncPostgres({ runtime: 'cursor', verify: 'true', syncPostgres: false }))
     expect(parsed.syncOnSuccess).toBe(false)
   })
 

@@ -192,7 +192,7 @@ describe('runLoopBatch batchRubric wiring', () => {
       fs.writeFileSync(path.join(loopDir, 'GOAL.md'), VALID_GOAL)
       fs.writeFileSync(
         path.join(loopDir, 'loop.json'),
-        JSON.stringify({ verify: 'true', maxIterations: 1 }),
+        JSON.stringify({ runtime: 'cursor', verify: 'true', maxIterations: 1 }),
       )
     }
     fs.writeFileSync(
