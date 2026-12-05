@@ -16,9 +16,13 @@ import {
 } from './loopUsage.js'
 
 describe('loopUsage', () => {
-  it('estimates DeepSeek v4 Flash cost from official rates', () => {
-    const cost = estimateCostUsd('cline-pass/deepseek-v4-flash', 1_000_000, 500_000)
+  it('estimates Cline Pass cost from catalog rates', () => {
+    const cost = estimateCostUsd('cline-pass/mimo-v2.6-flash', 1_000_000, 500_000)
     expect(cost).toBeCloseTo(0.14 + 0.14, 5)
+  })
+
+  it('leaves a delisted catalog slug unpriced', () => {
+    expect(estimateCostUsd('cline-pass/deepseek-v4-flash', 1_000_000, 500_000)).toBeNull()
   })
 
   it('estimates DSH 4.1 Flash cost from official rates', () => {
@@ -40,7 +44,7 @@ describe('loopUsage', () => {
     const record = createUsageRecord({
       phase: 'implement',
       runtime: 'cline-pass',
-      model: 'cline-pass/deepseek-v4-flash',
+      model: 'cline-pass/mimo-v2.6-flash',
       inputTokens: 1000,
       outputTokens: 500,
       providerCostUsd: 0.0099,
@@ -48,7 +52,7 @@ describe('loopUsage', () => {
     expect(record.costUsd).toBe(0.0099)
     expect(record.costSource).toBe('provider')
     expect(record.billedCostUsd).toBe(0.0099)
-    expect(record.listCostUsd).toBeCloseTo(estimateCostUsd('cline-pass/deepseek-v4-flash', 1000, 500)!, 8)
+    expect(record.listCostUsd).toBeCloseTo(estimateCostUsd('cline-pass/mimo-v2.6-flash', 1000, 500)!, 8)
   })
 
   it('treats subscription $0 as billed, not free, and budgets on list', () => {
