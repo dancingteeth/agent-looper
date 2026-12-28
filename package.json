@@ -97,8 +97,8 @@
     "@muse-code/sdk": ">=0.1.1",
     "@openai/codex-sdk": ">=0.147.0",
     "@opencode-ai/sdk": ">=1.18.0",
-    "opencode-ai": ">=1.18.0",
-    "@opencode/client": ">=2.0.0"
+    "@opencode/client": ">=2.0.0",
+    "opencode-ai": ">=1.18.0"
   },
   "peerDependenciesMeta": {
     "@cline/sdk": {
@@ -137,14 +137,23 @@
     "@opencode/client": "^2.0.32",
     "@types/node": "^22.15.0",
     "@types/react": "^19.2.18",
-    "@vitest/coverage-v8": "^4.1.9",
+    "@vitest/coverage-v8": "^4.1.12",
     "ink-testing-library": "^4.0.0",
     "opencode-ai": "^1.18.15",
     "typescript": "^5.8.3",
-    "vitest": "^4.0.16"
+    "vite": "^8.1.7",
+    "vitest": "^4.1.12"
   },
   "engines": {
     "node": ">=22"
+  },
+  "pnpm": {
+    "overrides": {
+      "cross-spawn@<7.1.0": "7.1.0",
+      "proxy-addr@<2.0.8": "2.0.8",
+      "simple-git@<4.0.1": "4.0.1",
+      "@simple-git/argv-parser@<2.0.1": "2.0.1"
+    }
   },
   "publishConfig": {
     "access": "public",
