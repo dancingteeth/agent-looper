@@ -29,7 +29,7 @@ Or in `package.json`:
 ```json
 {
   "devDependencies": {
-    "@dancingteeth/agent-looper": "^0.9.1",
+    "@dancingteeth/agent-looper": "^0.10.0",
     "@cursor/sdk": "^1.0.18"
   }
 }
