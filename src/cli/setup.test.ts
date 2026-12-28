@@ -177,7 +177,7 @@ describe('agent-loop-setup', () => {
     const go = workerModelChoices('opencode').map((choice) => choice.value)
     expect(pass).toContain('cline-pass/kimi-k3')
     expect(go).toContain('opencode-go/kimi-k3')
-    expect(go).toContain('opencode-go/hy3')
+    expect(go).toContain('opencode-go/deepseek-v4.1-flash')
   })
 
   it('offers OpenRouter :free models on the OpenCode menu', () => {
@@ -367,7 +367,7 @@ describe('agent-loop-setup', () => {
       {
         saveCostPreset: 'hy3-dsh',
         runtime: 'opencode',
-        model: 'opencode-go/hy3',
+        model: 'opencode-go/deepseek-v4.1-flash',
         escalateModel: 'opencode-go/qwen3.7-plus',
         reviewRuntime: 'dsh',
         reviewModel: 'deepseek-official/deepseek-v4-pro',
@@ -385,7 +385,7 @@ describe('agent-loop-setup', () => {
     }
     expect(profile.costPresets?.['hy3-dsh']).toEqual({
       runtime: 'opencode',
-      model: 'opencode-go/hy3',
+      model: 'opencode-go/deepseek-v4.1-flash',
       escalateModel: 'opencode-go/qwen3.7-plus',
       reviewRuntime: 'dsh',
       reviewModel: 'deepseek-official/deepseek-v4-pro',
@@ -401,7 +401,7 @@ describe('agent-loop-setup', () => {
         saveCostPreset: 'hy3-dsh',
         costPreset: 'hy3-dsh',
         runtime: 'opencode',
-        model: 'opencode-go/hy3',
+        model: 'opencode-go/deepseek-v4.1-flash',
         escalateModel: 'opencode-go/qwen3.7-plus',
         reviewRuntime: 'dsh',
         reviewModel: 'deepseek-official/deepseek-v4-pro',
@@ -451,7 +451,7 @@ describe('agent-loop-setup', () => {
       {
         saveCostPreset: 'hy3-dsh',
         runtime: 'opencode',
-        model: 'opencode-go/hy3',
+        model: 'opencode-go/deepseek-v4.1-flash',
         reviewRuntime: 'cursor',
         reviewModel: 'grok-4.6',
         setCostPresetDefault: true,

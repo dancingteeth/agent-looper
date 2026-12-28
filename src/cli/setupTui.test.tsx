@@ -107,7 +107,7 @@ describe('SelectPrompt', () => {
       title: `opencode-go/model-${String(i).padStart(2, '0')}`,
       description:
         i === 0
-          ? 'Tencent Hy3 — slower than Flash.'
+          ? 'DeepSeek V4.1 Flash — default Go worker.'
           : i === 1
             ? 'Qwen3.7 Plus — OpenCode Go catalog, second line leftover bait.'
             : `Model ${i} description.`,
@@ -125,14 +125,14 @@ describe('SelectPrompt', () => {
     )
     const first = lastFrame() ?? ''
     const height = first.split('\n').length
-    expect(first).toMatch(/Tencent Hy3/)
+    expect(first).toMatch(/DeepSeek V4\.1 Flash/)
     expect(first).not.toMatch(/Qwen3\.7 Plus/)
     stdin.write('\u001B[B')
     await new Promise((resolve) => setTimeout(resolve, 50))
     const second = lastFrame() ?? ''
     expect(second.split('\n').length).toBe(height)
     expect(second).toMatch(/Qwen3\.7 Plus/)
-    expect(second).not.toMatch(/Tencent Hy3/)
+    expect(second).not.toMatch(/DeepSeek V4\.1 Flash/)
     expect(second).toMatch(/↓ \d+ more/)
   })
 

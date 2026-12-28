@@ -10,6 +10,13 @@ tags:
 
 Notable changes to `@dancingteeth/agent-looper`. Dates are UTC.
 
+## Unreleased
+
+### Changed
+
+- **Model catalog synced from models.dev.** OpenCode Go adds `deepseek-v4.1-flash-fast`, `glm-5.3-fast`, `kimi-k3.1-pro-fast`, `kimi-k3.2-flash` and `muse-ember-1.1`; delisted rows include `hy3`, `hy4-preview` and the OpenCode Go `muse-spark` contributor rows (still accepted when pinned, now unpriced). `costPreset: "minmax"` and the repo dogfood default move from Hy3 to `opencode-go/deepseek-v4.1-flash`.
+- **Dependency security refresh.** Critical advisories are patched via overrides and the `vite` devDependency; the production dependency tree also clears the remaining highs (`zod` 4.6.7, `ws` 8.23.4, `es-toolkit` 1.54.0). `pnpm audit --prod` is clean.
+
 ## 0.9.1 — 2026-12-05
 
 Protected test paths, and a model catalog refresh.

@@ -49,7 +49,7 @@ function writeLoopDir(repo: string): string {
     JSON.stringify({
       verify: 'bash verify.sh',
       runtime: 'opencode',
-      model: 'opencode-go/hy3',
+      model: 'opencode-go/deepseek-v4.1-flash',
       reviewRuntime: 'cursor',
       reviewModel: 'grok-4.6',
     }),
@@ -104,7 +104,7 @@ describe('runScaffoldAgent', () => {
       JSON.stringify({
         verify: 'bash verify.sh',
         runtime: 'opencode',
-        model: 'opencode-go/hy3',
+        model: 'opencode-go/deepseek-v4.1-flash',
         reviewRuntime: 'cursor',
         reviewModel: 'grok-4.6',
       }),

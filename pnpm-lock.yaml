@@ -9,6 +9,8 @@ overrides:
   proxy-addr@<2.0.8: 2.0.8
   simple-git@<4.0.1: 4.0.1
   '@simple-git/argv-parser@<2.0.1': 2.0.1
+  ws@<8.23.0: 8.23.4
+  es-toolkit@<1.53.1: 1.54.0
 
 importers:
 
@@ -21,21 +23,21 @@ importers:
         specifier: ^19.2.8
         version: 19.2.8
       zod:
-        specifier: ^4.3.4
-        version: 4.4.3
+        specifier: ^4.6.7
+        version: 4.6.7
     devDependencies:
       '@cline/sdk':
         specifier: ^0.0.55
-        version: 0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.4.3))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))
+        version: 0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.6.7))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))
       '@cursor/sdk':
         specifier: ^1.0.18
         version: 1.0.23
       '@earendil-works/pi-ai':
         specifier: 0.84.1
-        version: 0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(ws@8.21.0)(zod@4.4.3)
+        version: 0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(ws@8.23.4)(zod@4.6.7)
       '@earendil-works/pi-coding-agent':
         specifier: 0.84.1
-        version: 0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(ws@8.21.0)(zod@4.4.3)
+        version: 0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(ws@8.23.4)(zod@4.6.7)
       '@muse-code/sdk':
         specifier: 0.1.1
         version: 0.1.1
@@ -1605,8 +1607,8 @@ packages:
     resolution: {integrity: sha512-j6vWzfrGVfyXxge+O0x5sh6cvxAog0a/4Rdd2K36zCMV5eJ+/+tOAngRO8cODMNWbVRdVlmGZQL2YS3yR8bIUA==}
     engines: {node: '>= 0.4'}
 
-  es-toolkit@1.51.0:
-    resolution: {integrity: sha512-zC2lQGkM7QX+Gm6iM3+WIdZJzthsEd14LvRNJneSO2hzyz/zNBENR8+YXWo1cKxgPBtV6ksPYHELbcwBRzmdCw==}
+  es-toolkit@1.54.0:
+    resolution: {integrity: sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==}
 
   escape-html@1.0.3:
     resolution: {integrity: sha512-NiSupZ4OeuGwr68lGIeym/ksIZMJodUGOSCZ/FSnTxcrekbvqrgdUxlJOMpijaKZVjAJrWrGs/6Jy8OMuyj9ow==}
@@ -2167,7 +2169,7 @@ packages:
     resolution: {integrity: sha512-zd23dbWTjiJ6sSAX6s0HrCZi41JwTA1bQVs0wLQPZ2/5o2gxOJA5wh7yOAUgwYybfhDXyhwlpeQf7Mlgx8EOCA==}
     hasBin: true
     peerDependencies:
-      ws: ^8.18.0
+      ws: 8.23.4
       zod: ^3.25 || ^4.0
     peerDependenciesMeta:
       ws:
@@ -2177,6 +2179,7 @@ packages:
 
   opencode-ai@1.18.15:
     resolution: {integrity: sha512-97T8+zrW9LwA1X2giwNSUAmsZm6Ilejq3cLpih3y2X6qYZyT8HjuVawFyZut8F3XBge1pfG7SOh5/1dJcteSOw==}
+    cpu: [arm64, x64]
     os: [darwin, linux, win32]
     hasBin: true
 
@@ -2677,8 +2680,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.21.0:
-    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -2705,70 +2708,70 @@ packages:
   zod@3.25.76:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
 
-  zod@4.4.3:
-    resolution: {integrity: sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==}
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
 snapshots:
 
-  '@ai-sdk/amazon-bedrock@4.0.128(zod@4.4.3)':
+  '@ai-sdk/amazon-bedrock@4.0.128(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/anthropic': 3.0.92(zod@4.4.3)
-      '@ai-sdk/openai': 3.0.80(zod@4.4.3)
+      '@ai-sdk/anthropic': 3.0.92(zod@4.6.7)
+      '@ai-sdk/openai': 3.0.80(zod@4.6.7)
       '@ai-sdk/provider': 3.0.13
-      '@ai-sdk/provider-utils': 4.0.35(zod@4.4.3)
+      '@ai-sdk/provider-utils': 4.0.35(zod@4.6.7)
       '@smithy/eventstream-codec': 4.4.6
       '@smithy/util-utf8': 4.4.6
       aws4fetch: 1.0.20
-      zod: 4.4.3
+      zod: 4.6.7
 
-  '@ai-sdk/anthropic@3.0.92(zod@4.4.3)':
+  '@ai-sdk/anthropic@3.0.92(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 3.0.13
-      '@ai-sdk/provider-utils': 4.0.35(zod@4.4.3)
-      zod: 4.4.3
+      '@ai-sdk/provider-utils': 4.0.35(zod@4.6.7)
+      zod: 4.6.7
 
-  '@ai-sdk/gateway@3.0.143(zod@4.4.3)':
+  '@ai-sdk/gateway@3.0.143(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 3.0.13
-      '@ai-sdk/provider-utils': 4.0.35(zod@4.4.3)
+      '@ai-sdk/provider-utils': 4.0.35(zod@4.6.7)
       '@vercel/oidc': 3.2.0
-      zod: 4.4.3
+      zod: 4.6.7
 
-  '@ai-sdk/google-vertex@4.0.155(zod@4.4.3)':
+  '@ai-sdk/google-vertex@4.0.155(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/anthropic': 3.0.92(zod@4.4.3)
-      '@ai-sdk/google': 3.0.88(zod@4.4.3)
-      '@ai-sdk/openai-compatible': 2.0.56(zod@4.4.3)
+      '@ai-sdk/anthropic': 3.0.92(zod@4.6.7)
+      '@ai-sdk/google': 3.0.88(zod@4.6.7)
+      '@ai-sdk/openai-compatible': 2.0.56(zod@4.6.7)
       '@ai-sdk/provider': 3.0.13
-      '@ai-sdk/provider-utils': 4.0.35(zod@4.4.3)
+      '@ai-sdk/provider-utils': 4.0.35(zod@4.6.7)
       google-auth-library: 10.9.0
-      zod: 4.4.3
+      zod: 4.6.7
     transitivePeerDependencies:
       - supports-color
 
-  '@ai-sdk/google@3.0.88(zod@4.4.3)':
+  '@ai-sdk/google@3.0.88(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 3.0.13
-      '@ai-sdk/provider-utils': 4.0.35(zod@4.4.3)
-      zod: 4.4.3
+      '@ai-sdk/provider-utils': 4.0.35(zod@4.6.7)
+      zod: 4.6.7
 
-  '@ai-sdk/mistral@3.0.45(zod@4.4.3)':
+  '@ai-sdk/mistral@3.0.45(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 3.0.13
-      '@ai-sdk/provider-utils': 4.0.35(zod@4.4.3)
-      zod: 4.4.3
+      '@ai-sdk/provider-utils': 4.0.35(zod@4.6.7)
+      zod: 4.6.7
 
-  '@ai-sdk/openai-compatible@2.0.56(zod@4.4.3)':
+  '@ai-sdk/openai-compatible@2.0.56(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 3.0.13
-      '@ai-sdk/provider-utils': 4.0.35(zod@4.4.3)
-      zod: 4.4.3
+      '@ai-sdk/provider-utils': 4.0.35(zod@4.6.7)
+      zod: 4.6.7
 
-  '@ai-sdk/openai@3.0.80(zod@4.4.3)':
+  '@ai-sdk/openai@3.0.80(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 3.0.13
-      '@ai-sdk/provider-utils': 4.0.35(zod@4.4.3)
-      zod: 4.4.3
+      '@ai-sdk/provider-utils': 4.0.35(zod@4.6.7)
+      zod: 4.6.7
 
   '@ai-sdk/provider-utils@3.0.28(zod@3.25.76)':
     dependencies:
@@ -2777,12 +2780,12 @@ snapshots:
       eventsource-parser: 3.1.0
       zod: 3.25.76
 
-  '@ai-sdk/provider-utils@4.0.35(zod@4.4.3)':
+  '@ai-sdk/provider-utils@4.0.35(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 3.0.13
       '@standard-schema/spec': 1.1.0
       eventsource-parser: 3.1.0
-      zod: 4.4.3
+      zod: 4.6.7
 
   '@ai-sdk/provider@2.0.3':
     dependencies:
@@ -2821,11 +2824,11 @@ snapshots:
   '@anthropic-ai/claude-agent-sdk-win32-x64@0.3.200':
     optional: true
 
-  '@anthropic-ai/claude-agent-sdk@0.3.200(@anthropic-ai/sdk@0.110.0(zod@4.4.3))(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(zod@4.4.3)':
+  '@anthropic-ai/claude-agent-sdk@0.3.200(@anthropic-ai/sdk@0.110.0(zod@4.6.7))(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(zod@4.6.7)':
     dependencies:
-      '@anthropic-ai/sdk': 0.110.0(zod@4.4.3)
-      '@modelcontextprotocol/sdk': 1.29.0(zod@4.4.3)
-      zod: 4.4.3
+      '@anthropic-ai/sdk': 0.110.0(zod@4.6.7)
+      '@modelcontextprotocol/sdk': 1.29.0(zod@4.6.7)
+      zod: 4.6.7
     optionalDependencies:
       '@anthropic-ai/claude-agent-sdk-darwin-arm64': 0.3.200
       '@anthropic-ai/claude-agent-sdk-darwin-x64': 0.3.200
@@ -2836,18 +2839,18 @@ snapshots:
       '@anthropic-ai/claude-agent-sdk-win32-arm64': 0.3.200
       '@anthropic-ai/claude-agent-sdk-win32-x64': 0.3.200
 
-  '@anthropic-ai/sdk@0.110.0(zod@4.4.3)':
+  '@anthropic-ai/sdk@0.110.0(zod@4.6.7)':
     dependencies:
       json-schema-to-ts: 3.1.1
       standardwebhooks: 1.4.2
     optionalDependencies:
-      zod: 4.4.3
+      zod: 4.6.7
 
-  '@anthropic-ai/sdk@0.91.1(zod@4.4.3)':
+  '@anthropic-ai/sdk@0.91.1(zod@4.6.7)':
     dependencies:
       json-schema-to-ts: 3.1.1
     optionalDependencies:
-      zod: 4.4.3
+      zod: 4.6.7
 
   '@aws-crypto/sha256-browser@5.2.0':
     dependencies:
@@ -3453,9 +3456,9 @@ snapshots:
 
   '@bufbuild/protobuf@1.10.0': {}
 
-  '@cline/agents@0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.4.3))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/exporter-trace-otlp-http@0.214.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.9.0(@opentelemetry/api@1.9.1))':
+  '@cline/agents@0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.6.7))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/exporter-trace-otlp-http@0.214.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.9.0(@opentelemetry/api@1.9.1))':
     dependencies:
-      '@cline/llms': 0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.4.3))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/exporter-trace-otlp-http@0.214.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.9.0(@opentelemetry/api@1.9.1))
+      '@cline/llms': 0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.6.7))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/exporter-trace-otlp-http@0.214.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.9.0(@opentelemetry/api@1.9.1))
       '@cline/shared': 0.0.55
       nanoid: 5.1.16
     transitivePeerDependencies:
@@ -3468,12 +3471,12 @@ snapshots:
       - debug
       - supports-color
 
-  '@cline/core@0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.4.3))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))':
+  '@cline/core@0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.6.7))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))':
     dependencies:
-      '@cline/agents': 0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.4.3))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/exporter-trace-otlp-http@0.214.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.9.0(@opentelemetry/api@1.9.1))
-      '@cline/llms': 0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.4.3))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/exporter-trace-otlp-http@0.214.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.9.0(@opentelemetry/api@1.9.1))
+      '@cline/agents': 0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.6.7))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/exporter-trace-otlp-http@0.214.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.9.0(@opentelemetry/api@1.9.1))
+      '@cline/llms': 0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.6.7))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/exporter-trace-otlp-http@0.214.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.9.0(@opentelemetry/api@1.9.1))
       '@cline/shared': 0.0.55
-      '@modelcontextprotocol/sdk': 1.29.0(zod@4.4.3)
+      '@modelcontextprotocol/sdk': 1.29.0(zod@4.6.7)
       '@opentelemetry/api': 1.9.1
       '@opentelemetry/api-logs': 0.214.0
       '@opentelemetry/exporter-logs-otlp-http': 0.214.0(@opentelemetry/api@1.9.1)
@@ -3489,9 +3492,9 @@ snapshots:
       nanoid: 5.1.16
       node-machine-id: 1.1.12
       simple-git: 4.0.1
-      ws: 8.21.0
+      ws: 8.23.4
       yaml: 2.9.0
-      zod: 4.4.3
+      zod: 4.6.7
     transitivePeerDependencies:
       - '@anthropic-ai/sdk'
       - '@aws-sdk/client-bedrock-runtime'
@@ -3502,30 +3505,30 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@cline/llms@0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.4.3))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/exporter-trace-otlp-http@0.214.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.9.0(@opentelemetry/api@1.9.1))':
+  '@cline/llms@0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.6.7))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/exporter-trace-otlp-http@0.214.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.9.0(@opentelemetry/api@1.9.1))':
     dependencies:
-      '@ai-sdk/amazon-bedrock': 4.0.128(zod@4.4.3)
-      '@ai-sdk/anthropic': 3.0.92(zod@4.4.3)
-      '@ai-sdk/google': 3.0.88(zod@4.4.3)
-      '@ai-sdk/google-vertex': 4.0.155(zod@4.4.3)
-      '@ai-sdk/mistral': 3.0.45(zod@4.4.3)
-      '@ai-sdk/openai': 3.0.80(zod@4.4.3)
-      '@ai-sdk/openai-compatible': 2.0.56(zod@4.4.3)
+      '@ai-sdk/amazon-bedrock': 4.0.128(zod@4.6.7)
+      '@ai-sdk/anthropic': 3.0.92(zod@4.6.7)
+      '@ai-sdk/google': 3.0.88(zod@4.6.7)
+      '@ai-sdk/google-vertex': 4.0.155(zod@4.6.7)
+      '@ai-sdk/mistral': 3.0.45(zod@4.6.7)
+      '@ai-sdk/openai': 3.0.80(zod@4.6.7)
+      '@ai-sdk/openai-compatible': 2.0.56(zod@4.6.7)
       '@ai-sdk/provider': 3.0.13
       '@aws-sdk/credential-providers': 3.1079.0
       '@cline/shared': 0.0.55
-      '@jerome-benoit/sap-ai-provider': 4.6.9(ai@6.0.219(zod@4.4.3))
+      '@jerome-benoit/sap-ai-provider': 4.6.9(ai@6.0.219(zod@4.6.7))
       '@langfuse/otel': 4.6.1(@opentelemetry/api@1.9.1)(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/exporter-trace-otlp-http@0.214.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.9.0(@opentelemetry/api@1.9.1))
       '@opentelemetry/api': 1.9.1
       '@opentelemetry/sdk-trace-node': 2.9.0(@opentelemetry/api@1.9.1)
       '@streamparser/json': 0.0.21
-      ai: 6.0.219(zod@4.4.3)
-      ai-sdk-provider-claude-code: 3.5.0(@anthropic-ai/sdk@0.110.0(zod@4.4.3))(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(zod@4.4.3)
-      ai-sdk-provider-codex-cli: 1.2.2(zod@4.4.3)
-      ai-sdk-provider-opencode-sdk: 3.0.6(zod@4.4.3)
+      ai: 6.0.219(zod@4.6.7)
+      ai-sdk-provider-claude-code: 3.5.0(@anthropic-ai/sdk@0.110.0(zod@4.6.7))(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(zod@4.6.7)
+      ai-sdk-provider-codex-cli: 1.2.2(zod@4.6.7)
+      ai-sdk-provider-opencode-sdk: 3.0.6(zod@4.6.7)
       dify-ai-provider: 1.1.1
       nanoid: 5.1.16
-      zod: 4.4.3
+      zod: 4.6.7
     optionalDependencies:
       '@aws-sdk/client-bedrock-runtime': 3.1106.0
     transitivePeerDependencies:
@@ -3537,9 +3540,9 @@ snapshots:
       - debug
       - supports-color
 
-  '@cline/sdk@0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.4.3))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))':
+  '@cline/sdk@0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.6.7))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))':
     dependencies:
-      '@cline/core': 0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.4.3))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))
+      '@cline/core': 0.0.55(@anthropic-ai/sdk@0.110.0(zod@4.6.7))(@aws-sdk/client-bedrock-runtime@3.1106.0)(@opentelemetry/core@2.9.0(@opentelemetry/api@1.9.0))
     transitivePeerDependencies:
       - '@anthropic-ai/sdk'
       - '@aws-sdk/client-bedrock-runtime'
@@ -3555,8 +3558,8 @@ snapshots:
     dependencies:
       aws4fetch: 1.0.20
       jsonrepair: 3.15.0
-      zod: 4.4.3
-      zod-to-json-schema: 3.25.2(zod@4.4.3)
+      zod: 4.6.7
+      zod-to-json-schema: 3.25.2(zod@4.6.7)
 
   '@colors/colors@1.6.0': {}
 
@@ -3611,9 +3614,9 @@ snapshots:
       enabled: 2.0.0
       kuler: 2.0.0
 
-  '@earendil-works/pi-agent-core@0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(ws@8.21.0)(zod@4.4.3)':
+  '@earendil-works/pi-agent-core@0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(ws@8.23.4)(zod@4.6.7)':
     dependencies:
-      '@earendil-works/pi-ai': 0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(ws@8.21.0)(zod@4.4.3)
+      '@earendil-works/pi-ai': 0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(ws@8.23.4)(zod@4.6.7)
       '@earendil-works/pi-telemetry': 0.84.1
       diff: 8.0.4
       ignore: 7.0.5
@@ -3627,18 +3630,18 @@ snapshots:
       - ws
       - zod
 
-  '@earendil-works/pi-ai@0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(ws@8.21.0)(zod@4.4.3)':
+  '@earendil-works/pi-ai@0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(ws@8.23.4)(zod@4.6.7)':
     dependencies:
-      '@anthropic-ai/sdk': 0.91.1(zod@4.4.3)
+      '@anthropic-ai/sdk': 0.91.1(zod@4.6.7)
       '@aws-sdk/client-bedrock-runtime': 3.1048.0
       '@earendil-works/pi-telemetry': 0.84.1
-      '@google/genai': 1.52.0(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))
+      '@google/genai': 1.52.0(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))
       '@mistralai/mistralai': 2.2.6(@opentelemetry/api@1.9.0)
       '@opentelemetry/api': 1.9.0
       '@smithy/node-http-handler': 4.7.3
       http-proxy-agent: 7.0.2
       https-proxy-agent: 7.0.6
-      openai: 6.26.0(ws@8.21.0)(zod@4.4.3)
+      openai: 6.26.0(ws@8.23.4)(zod@4.6.7)
       partial-json: 0.1.7
       typebox: 1.3.7
     transitivePeerDependencies:
@@ -3653,10 +3656,10 @@ snapshots:
     dependencies:
       '@earendil-works/pi-protocol': 0.84.1
 
-  '@earendil-works/pi-coding-agent@0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(ws@8.21.0)(zod@4.4.3)':
+  '@earendil-works/pi-coding-agent@0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(ws@8.23.4)(zod@4.6.7)':
     dependencies:
-      '@earendil-works/pi-agent-core': 0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(ws@8.21.0)(zod@4.4.3)
-      '@earendil-works/pi-ai': 0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(ws@8.21.0)(zod@4.4.3)
+      '@earendil-works/pi-agent-core': 0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(ws@8.23.4)(zod@4.6.7)
+      '@earendil-works/pi-ai': 0.84.1(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(ws@8.23.4)(zod@4.6.7)
       '@earendil-works/pi-client': 0.84.1
       '@earendil-works/pi-protocol': 0.84.1
       '@earendil-works/pi-tui': 0.84.1
@@ -3699,14 +3702,14 @@ snapshots:
 
   '@fastify/busboy@2.1.1': {}
 
-  '@google/genai@1.52.0(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))':
+  '@google/genai@1.52.0(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))':
     dependencies:
       google-auth-library: 10.9.0
       p-retry: 4.6.2
       protobufjs: 7.6.4
-      ws: 8.21.0
+      ws: 8.23.4
     optionalDependencies:
-      '@modelcontextprotocol/sdk': 1.29.0(zod@4.4.3)
+      '@modelcontextprotocol/sdk': 1.29.0(zod@4.6.7)
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -3716,14 +3719,14 @@ snapshots:
     dependencies:
       hono: 4.12.27
 
-  '@jerome-benoit/sap-ai-provider@4.6.9(ai@6.0.219(zod@4.4.3))':
+  '@jerome-benoit/sap-ai-provider@4.6.9(ai@6.0.219(zod@4.6.7))':
     dependencies:
       '@ai-sdk/provider': 3.0.13
-      '@ai-sdk/provider-utils': 4.0.35(zod@4.4.3)
+      '@ai-sdk/provider-utils': 4.0.35(zod@4.6.7)
       '@sap-ai-sdk/foundation-models': 2.12.0
       '@sap-ai-sdk/orchestration': 2.12.0
-      ai: 6.0.219(zod@4.4.3)
-      zod: 4.4.3
+      ai: 6.0.219(zod@4.6.7)
+      zod: 4.6.7
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -3804,16 +3807,16 @@ snapshots:
   '@mistralai/mistralai@2.2.6(@opentelemetry/api@1.9.0)':
     dependencies:
       '@opentelemetry/semantic-conventions': 1.41.1
-      ws: 8.21.0
-      zod: 4.4.3
-      zod-to-json-schema: 3.25.2(zod@4.4.3)
+      ws: 8.23.4
+      zod: 4.6.7
+      zod-to-json-schema: 3.25.2(zod@4.6.7)
     optionalDependencies:
       '@opentelemetry/api': 1.9.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@modelcontextprotocol/sdk@1.29.0(zod@4.4.3)':
+  '@modelcontextprotocol/sdk@1.29.0(zod@4.6.7)':
     dependencies:
       '@hono/node-server': 1.19.14(hono@4.12.27)
       ajv: 8.20.0
@@ -3830,8 +3833,8 @@ snapshots:
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.1
       raw-body: 3.0.2
-      zod: 4.4.3
-      zod-to-json-schema: 3.25.2(zod@4.4.3)
+      zod: 4.6.7
+      zod-to-json-schema: 3.25.2(zod@4.6.7)
     transitivePeerDependencies:
       - supports-color
 
@@ -4169,7 +4172,7 @@ snapshots:
   '@sap-ai-sdk/prompt-registry@2.12.0':
     dependencies:
       '@sap-ai-sdk/core': 2.12.0
-      zod: 4.4.3
+      zod: 4.6.7
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -4489,39 +4492,39 @@ snapshots:
 
   agent-base@7.1.4: {}
 
-  ai-sdk-provider-claude-code@3.5.0(@anthropic-ai/sdk@0.110.0(zod@4.4.3))(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(zod@4.4.3):
+  ai-sdk-provider-claude-code@3.5.0(@anthropic-ai/sdk@0.110.0(zod@4.6.7))(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(zod@4.6.7):
     dependencies:
       '@ai-sdk/provider': 3.0.13
-      '@ai-sdk/provider-utils': 4.0.35(zod@4.4.3)
-      '@anthropic-ai/claude-agent-sdk': 0.3.200(@anthropic-ai/sdk@0.110.0(zod@4.4.3))(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(zod@4.4.3)
-      zod: 4.4.3
+      '@ai-sdk/provider-utils': 4.0.35(zod@4.6.7)
+      '@anthropic-ai/claude-agent-sdk': 0.3.200(@anthropic-ai/sdk@0.110.0(zod@4.6.7))(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))(zod@4.6.7)
+      zod: 4.6.7
     transitivePeerDependencies:
       - '@anthropic-ai/sdk'
       - '@modelcontextprotocol/sdk'
 
-  ai-sdk-provider-codex-cli@1.2.2(zod@4.4.3):
+  ai-sdk-provider-codex-cli@1.2.2(zod@4.6.7):
     dependencies:
       '@ai-sdk/provider': 3.0.13
-      '@ai-sdk/provider-utils': 4.0.35(zod@4.4.3)
+      '@ai-sdk/provider-utils': 4.0.35(zod@4.6.7)
       jsonc-parser: 3.3.1
-      zod: 4.4.3
+      zod: 4.6.7
     optionalDependencies:
       '@openai/codex': 0.130.0
 
-  ai-sdk-provider-opencode-sdk@3.0.6(zod@4.4.3):
+  ai-sdk-provider-opencode-sdk@3.0.6(zod@4.6.7):
     dependencies:
       '@ai-sdk/provider': 3.0.13
-      '@ai-sdk/provider-utils': 4.0.35(zod@4.4.3)
+      '@ai-sdk/provider-utils': 4.0.35(zod@4.6.7)
       '@opencode-ai/sdk': 1.18.15
-      zod: 4.4.3
+      zod: 4.6.7
 
-  ai@6.0.219(zod@4.4.3):
+  ai@6.0.219(zod@4.6.7):
     dependencies:
-      '@ai-sdk/gateway': 3.0.143(zod@4.4.3)
+      '@ai-sdk/gateway': 3.0.143(zod@4.6.7)
       '@ai-sdk/provider': 3.0.13
-      '@ai-sdk/provider-utils': 4.0.35(zod@4.4.3)
+      '@ai-sdk/provider-utils': 4.0.35(zod@4.6.7)
       '@opentelemetry/api': 1.9.1
-      zod: 4.4.3
+      zod: 4.6.7
 
   ajv-formats@3.0.1(ajv@8.20.0):
     optionalDependencies:
@@ -4747,7 +4750,7 @@ snapshots:
       has-tostringtag: 1.0.2
       hasown: 2.0.4
 
-  es-toolkit@1.51.0: {}
+  es-toolkit@1.54.0: {}
 
   escape-html@1.0.3: {}
 
@@ -4997,7 +5000,7 @@ snapshots:
       cli-cursor: 4.0.0
       cli-truncate: 6.1.1
       code-excerpt: 4.0.0
-      es-toolkit: 1.51.0
+      es-toolkit: 1.54.0
       indent-string: 5.0.0
       is-in-ci: 2.0.0
       patch-console: 2.0.0
@@ -5012,7 +5015,7 @@ snapshots:
       type-fest: 5.8.0
       widest-line: 6.0.0
       wrap-ansi: 10.0.1
-      ws: 8.21.0
+      ws: 8.23.4
       yoga-layout: 3.2.1
     optionalDependencies:
       '@types/react': 19.2.18
@@ -5281,10 +5284,10 @@ snapshots:
     dependencies:
       mimic-fn: 2.1.0
 
-  openai@6.26.0(ws@8.21.0)(zod@4.4.3):
+  openai@6.26.0(ws@8.23.4)(zod@4.6.7):
     optionalDependencies:
-      ws: 8.21.0
-      zod: 4.4.3
+      ws: 8.23.4
+      zod: 4.6.7
 
   opencode-ai@1.18.15:
     optionalDependencies:
@@ -5748,16 +5751,16 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.21.0: {}
+  ws@8.23.4: {}
 
   yaml@2.9.0: {}
 
   yoga-layout@3.2.1: {}
 
-  zod-to-json-schema@3.25.2(zod@4.4.3):
+  zod-to-json-schema@3.25.2(zod@4.6.7):
     dependencies:
-      zod: 4.4.3
+      zod: 4.6.7
 
   zod@3.25.76: {}
 
-  zod@4.4.3: {}
+  zod@4.6.7: {}

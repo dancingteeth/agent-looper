@@ -101,7 +101,7 @@ console.error(
 console.error(`[agent-loop-init] done — repo=${ctx.repoRoot}`)
 console.error(`[agent-loop-init] next: edit .cursor/agent-loop.repo.json (or agent-loop-setup for repo defaults) and run:`)
 console.error(`  agent-loop run .cursor/loops/example-fix`)
-console.error(`  # costPreset minmax (repo default): Hy3+Grok when Go+Cursor; Composer+Grok on Cursor-only`)
+console.error(`  # costPreset minmax (repo default): DeepSeek V4.1 Flash+Grok when Go+Cursor; Composer+Grok on Cursor-only`)
 console.error(`  agent-loop run .cursor/loops/example-fix --runtime cursor --review-gate`)
 console.error(`  # force Composer worker + grok-4.7 judge (costPreset cursor)`)
 console.error(`  agent-loop run .cursor/loops/example-fix --runtime cline-pass`)

@@ -78,9 +78,9 @@ describe('OPENCODE_GO_LOOP_MODELS', () => {
     expect(OPENCODE_GO_LOOP_MODELS.length).toBeGreaterThan(5)
   })
 
-  it('includes current Go lineup slugs (Hy3, GLM-5.3, Qwen3.8 Max)', () => {
+  it('includes current Go lineup slugs (Hy4, GLM-5.3, Qwen3.8 Max)', () => {
     expect(OPENCODE_GO_LOOP_MODELS).toContain('opencode-go/grok-4.7')
-    expect(OPENCODE_GO_LOOP_MODELS).toContain('opencode-go/hy3')
+    expect(OPENCODE_GO_LOOP_MODELS).toContain('opencode-go/hy4')
     expect(OPENCODE_GO_LOOP_MODELS).toContain('opencode-go/glm-5.3')
     expect(OPENCODE_GO_LOOP_MODELS).toContain('opencode-go/qwen3.8-max')
   })

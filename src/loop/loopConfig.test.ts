@@ -107,13 +107,13 @@ describe('loopConfigSchema', () => {
     expect(resolveLoopAgent(parsed).model).toBe('opencode-go/deepseek-v4.1-flash')
   })
 
-  it('accepts OpenCode Go Hy3 as a worker model', () => {
+  it('accepts OpenCode Go DeepSeek V4.1 Flash as a worker model', () => {
     const parsed = loopConfigSchema.parse({
       verify: 'true',
       runtime: 'opencode',
-      model: 'opencode-go/hy3',
+      model: 'opencode-go/deepseek-v4.1-flash',
     })
-    expect(resolveLoopAgent(parsed).model).toBe('opencode-go/hy3')
+    expect(resolveLoopAgent(parsed).model).toBe('opencode-go/deepseek-v4.1-flash')
   })
 
   it('accepts unknown OpenCode Go model slugs when maxCostUsd is unset', () => {

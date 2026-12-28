@@ -16,7 +16,7 @@
     "costPreset": "minmax",
     "runtime": "opencode",
     "reviewRuntime": "claude",
-    "model": "opencode-go/hy3",
+    "model": "opencode-go/deepseek-v4.1-flash",
     "escalateModel": "opencode-go/qwen3.7-plus",
     "reviewModel": "opus",
     "escalateAfterStagnation": 2,

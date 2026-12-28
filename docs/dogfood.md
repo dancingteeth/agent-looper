@@ -22,7 +22,7 @@ pnpm build
 pnpm agent:loop run .cursor/loops/<name>
 ```
 
-Repo default is `costPreset: "minmax"` in `.cursor/agent-loop.repo.json`. Sparse loops bind Hy3 + Grok when OpenCode Go and Cursor are both installed (Composer + Grok on Cursor-only). Loops that pin `"runtime": "cursor"` stay on Composer. This is not Cursor Auto / build.
+Repo default is `costPreset: "minmax"` in `.cursor/agent-loop.repo.json`. Sparse loops bind DeepSeek V4.1 Flash + Grok when OpenCode Go and Cursor are both installed (Composer + Grok on Cursor-only). Loops that pin `"runtime": "cursor"` stay on Composer. This is not Cursor Auto / build.
 
 Secrets via Doppler (`doppler.yaml` in the repo root); scripts wrap `doppler run`.
 

@@ -18,7 +18,7 @@ export type WatchStatus = {
   ended?: boolean
 }
 
-/** Hy3-scale spend is millicents; two decimals would print `$0.00`. */
+/** Sub-cent spend is millicents; two decimals would print `$0.00`. */
 export function formatWatchCostUsd(costUsd: number): string {
   if (costUsd > 0 && costUsd < 0.01) return `$${costUsd.toFixed(4)}`
   return `$${costUsd.toFixed(2)}`

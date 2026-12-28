@@ -40,7 +40,7 @@ Named stacks so you pick **economics** instead of a model encyclopedia. Detectio
 
 | Preset | Intent | Go + Cursor | Cursor-only |
 | --- | --- | --- | --- |
-| `minmax` | Efficiency — cheapest *capable* worker + strongest included judge | Hy3 + Grok | Composer + Grok |
+| `minmax` | Efficiency — cheapest *capable* worker + strongest included judge | DeepSeek V4.1 Flash + Grok | Composer + Grok |
 | `balanced` | Escalate-tier worker, same strong judge | Qwen 3.7 Plus + Grok | Composer + Grok |
 | `cursor` | Stay on Cursor | Composer + Grok | Composer + Grok |
 
@@ -50,7 +50,7 @@ minmax is **not** cheapest-cheapest: never Composer-as-judge while Grok is in th
 
 | Stack | `loop.json` sketch | When |
 | --- | --- | --- |
-| **Dogfood minmax** | `costPreset: minmax` (omit `runtime`) | Hy3 + Grok when Go+Cursor; Composer + Grok on Cursor-only |
+| **Dogfood minmax** | `costPreset: minmax` (omit `runtime`) | DeepSeek V4.1 Flash + Grok when Go+Cursor; Composer + Grok on Cursor-only |
 | **Cursor IDE** | `costPreset: cursor` or `runtime: cursor` | Composer worker, Grok judge |
 | **Cheap Pi + Pi** | `runtime: pi`, `reviewRuntime: pi`, same `openrouter/…` model | Minimize judge + worker cost on BYOK |
 | **Pi worker + Cursor judge** | `runtime: pi`, `reviewRuntime: cursor` | Cheap implement; Cursor subscription for review |
@@ -64,7 +64,7 @@ minmax is **not** cheapest-cheapest: never Composer-as-judge while Grok is in th
 | **Codex worker + Cursor judge** | `runtime: codex`, `reviewRuntime: cursor` | Codex implement; Cursor subscription for review |
 | **DSH Flash + DSH Pro** | `runtime: dsh`, `reviewRuntime: dsh` (omit `reviewModel`) | Stay on DeepSeek official; Flash worker / Pro judge |
 | **Muse + Muse** | `runtime: muse`, `reviewRuntime: muse` (set `reasoningEffort` / `escalateReasoningEffort`; omit `escalateModel`) | Same Spark weights; contributor vs PAYG is billing/privacy, not a capability step |
-| **Hy3 worker + Claude judge** | `runtime: opencode`, `reviewRuntime: claude` (omit `reviewModel` → opus) | Cheap implement; Max/Pro quota for residual review |
+| **DeepSeek V4.1 Flash worker + Claude judge** | `runtime: opencode`, `reviewRuntime: claude` (omit `reviewModel` → opus) | Cheap implement; Max/Pro quota for residual review |
 | **Claude + Claude** | `runtime: claude`, `reviewRuntime: claude` | Stay on Claude Code; Sonnet worker / Opus judge |
 
 ## Default stack (“people like us”)

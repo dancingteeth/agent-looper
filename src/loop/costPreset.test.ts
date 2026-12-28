@@ -10,6 +10,7 @@ import {
   DEFAULT_DSH_LOOP_MODEL,
   DEFAULT_DSH_REVIEW_MODEL,
   DEFAULT_OPENCODE_GO_ESCALATE_MODEL,
+  DEFAULT_OPENCODE_GO_LOOP_MODEL,
   DEFAULT_OPENCODE_GO_REVIEW_MODEL,
   DEFAULT_PI_ESCALATE_MODEL,
   DEFAULT_PI_LOOP_MODEL,
@@ -37,10 +38,10 @@ const codexOnly = detectionOf({ codex: 'detected' })
 const piCursor = detectionOf({ pi: 'detected', cursor: 'detected' })
 
 describe('resolveCostPreset', () => {
-  it('binds Go+Cursor minmax to Hy3 worker and Grok judge', () => {
+  it('binds Go+Cursor minmax to DeepSeek V4.1 Flash worker and Grok judge', () => {
     expect(resolveCostPreset('minmax', goCursor)).toEqual({
       runtime: 'opencode',
-      model: 'opencode-go/hy3',
+      model: DEFAULT_OPENCODE_GO_LOOP_MODEL,
       escalateModel: DEFAULT_OPENCODE_GO_ESCALATE_MODEL,
       reviewRuntime: 'cursor',
       reviewModel: CURSOR_REVIEW_MODEL,
@@ -95,10 +96,10 @@ describe('resolveCostPreset', () => {
     })
   })
 
-  it('binds OpenCode-only minmax to Hy3 + Go Pro', () => {
+  it('binds OpenCode-only minmax to DeepSeek V4.1 Flash + Go Pro', () => {
     expect(resolveCostPreset('minmax', opencodeOnly)).toEqual({
       runtime: 'opencode',
-      model: 'opencode-go/hy3',
+      model: DEFAULT_OPENCODE_GO_LOOP_MODEL,
       escalateModel: DEFAULT_OPENCODE_GO_ESCALATE_MODEL,
       reviewRuntime: 'opencode',
       reviewModel: DEFAULT_OPENCODE_GO_REVIEW_MODEL,
@@ -151,7 +152,7 @@ describe('applyCostPreset', () => {
       unknown
     >
     expect(filled.runtime).toBe('opencode')
-    expect(filled.model).toBe('opencode-go/hy3')
+    expect(filled.model).toBe(DEFAULT_OPENCODE_GO_LOOP_MODEL)
     expect(filled.reviewRuntime).toBe('cursor')
     expect(filled.reviewModel).toBe(CURSOR_REVIEW_MODEL)
     expect(filled.costPreset).toBe('minmax')
@@ -171,7 +172,7 @@ describe('applyCostPreset', () => {
     expect(filled.reviewModel).toBe(CURSOR_REVIEW_MODEL)
   })
 
-  it('does not put Hy3 on an explicit cursor runtime', () => {
+  it('does not put the Go worker model on an explicit cursor runtime', () => {
     const filled = applyCostPreset(
       { verify: 'true', costPreset: 'minmax', runtime: 'cursor' },
       goCursor,
@@ -213,7 +214,7 @@ describe('parseLoopConfig costPreset', () => {
       { detection: goCursor },
     )
     expect(parsed.runtime).toBe('opencode')
-    expect(parsed.model).toBe('opencode-go/hy3')
+    expect(parsed.model).toBe(DEFAULT_OPENCODE_GO_LOOP_MODEL)
     expect(parsed.reviewRuntime).toBe('cursor')
     expect(parsed.reviewModel).toBe(CURSOR_REVIEW_MODEL)
     expect(parsed.costPreset).toBe('minmax')
@@ -255,7 +256,7 @@ describe('parseLoopConfig costPreset', () => {
 
 describe('describeCostPreset', () => {
   it('names both sides of a mixed stack', () => {
-    expect(describeCostPreset('minmax', goCursor)).toMatch(/hy3/i)
+    expect(describeCostPreset('minmax', goCursor)).toMatch(/deepseek-v4\.1-flash/i)
     expect(describeCostPreset('minmax', goCursor)).toMatch(/grok-4\.7/i)
     expect(describeCostPreset('minmax', goCursor)).toMatch(/opencode worker \+ cursor judge/)
   })

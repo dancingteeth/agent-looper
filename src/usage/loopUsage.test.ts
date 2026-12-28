@@ -30,9 +30,9 @@ describe('loopUsage', () => {
     expect(cost).toBeCloseTo(0.15 + 0.3, 5)
   })
 
-  it('estimates OpenCode Go Hy3 cost from Go list rates', () => {
-    const cost = estimateCostUsd('opencode-go/hy3', 1_000_000, 1_000_000)
-    expect(cost).toBeCloseTo(0.14 + 0.58, 5)
+  it('estimates OpenCode Go DeepSeek V4.1 Flash cost from Go list rates', () => {
+    const cost = estimateCostUsd('opencode-go/deepseek-v4.1-flash', 1_000_000, 1_000_000)
+    expect(cost).toBeCloseTo(0.15 + 0.6, 5)
   })
 
   it('estimates Composer 2.5 cost from official rates', () => {
@@ -59,14 +59,14 @@ describe('loopUsage', () => {
     const record = createUsageRecord({
       phase: 'implement',
       runtime: 'opencode',
-      model: 'opencode-go/hy3',
+      model: 'opencode-go/deepseek-v4.1-flash',
       inputTokens: 1_000_000,
       outputTokens: 1_000_000,
       providerCostUsd: 0,
     })
     expect(record.billedCostUsd).toBe(0)
-    expect(record.listCostUsd).toBeCloseTo(0.72, 5)
-    expect(record.costUsd).toBeCloseTo(0.72, 5)
+    expect(record.listCostUsd).toBeCloseTo(0.75, 5)
+    expect(record.costUsd).toBeCloseTo(0.75, 5)
     expect(record.costSource).toBe('estimated')
   })
 
@@ -114,16 +114,16 @@ describe('loopUsage', () => {
       createUsageRecord({
         phase: 'implement',
         runtime: 'opencode',
-        model: 'opencode-go/hy3',
+        model: 'opencode-go/deepseek-v4.1-flash',
         inputTokens: 1_000_000,
         outputTokens: 1_000_000,
         providerCostUsd: 0,
       }),
     ])
     const line = formatUsageSummaryLine(summary)
-    expect(line).toContain('list ~$0.7200')
+    expect(line).toContain('list ~$0.7500')
     expect(line).toContain('billed $0.0000')
-    expect(summary.totalCostUsd).toBeCloseTo(0.72, 4)
+    expect(summary.totalCostUsd).toBeCloseTo(0.75, 4)
   })
 
   it('marks list totals partial when an unpriced model is mixed in', () => {
@@ -131,7 +131,7 @@ describe('loopUsage', () => {
       createUsageRecord({
         phase: 'implement',
         runtime: 'opencode',
-        model: 'opencode-go/hy3',
+        model: 'opencode-go/deepseek-v4.1-flash',
         inputTokens: 1_000_000,
         outputTokens: 0,
       }),
@@ -147,7 +147,7 @@ describe('loopUsage', () => {
     expect(summary.listCostPartial).toBe(true)
     expect(summary.billedCostPartial).toBe(true)
     expect(formatUsageSummaryLine(summary)).toContain('(partial)')
-    expect(summary.totalCostUsd).toBeCloseTo(0.14 + 0.05, 4)
+    expect(summary.totalCostUsd).toBeCloseTo(0.15 + 0.05, 4)
   })
 
   it('sums billing tokens by role with cache splits when reported', () => {

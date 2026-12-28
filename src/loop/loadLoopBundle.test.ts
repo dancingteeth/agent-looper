@@ -95,7 +95,7 @@ describe('loadLoopBundle', () => {
       defaults: {
         costPreset: 'minmax',
         runtime: 'opencode',
-        model: 'opencode-go/hy3',
+        model: 'opencode-go/deepseek-v4.1-flash',
         escalateModel: 'opencode-go/qwen3.7-plus',
         reviewRuntime: 'cursor',
         reviewModel: 'grok-4.6',
@@ -114,7 +114,7 @@ describe('loadLoopBundle', () => {
       detection: detectionOf({ opencode: 'detected', cursor: 'detected' }),
     })
     expect(bundle.config.runtime).toBe('opencode')
-    expect(bundle.config.model).toBe('opencode-go/hy3')
+    expect(bundle.config.model).toBe('opencode-go/deepseek-v4.1-flash')
     expect(bundle.config.reviewModel).toBe('grok-4.7')
   })
 

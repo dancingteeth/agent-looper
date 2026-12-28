@@ -44,7 +44,7 @@ describe('applyLoopDefaults', () => {
       {
         costPreset: 'minmax',
         runtime: 'opencode',
-        model: 'opencode-go/hy3',
+        model: 'opencode-go/deepseek-v4.1-flash',
         escalateModel: 'opencode-go/qwen3.7-plus',
         reviewRuntime: 'cursor',
         reviewModel: 'grok-4.6',
@@ -59,7 +59,7 @@ describe('applyLoopDefaults', () => {
     })
     expect(merged).not.toHaveProperty('escalateModel')
     expect(warnings.some((line) => line.includes('escalateModel'))).toBe(true)
-    expect(warnings.some((line) => line.includes('opencode-go/hy3'))).toBe(true)
+    expect(warnings.some((line) => line.includes('opencode-go/deepseek-v4.1-flash'))).toBe(true)
 
     const parsed = parseLoopConfig(merged)
     expect(parsed.runtime).toBe('cursor')
@@ -100,7 +100,7 @@ describe('applyLoopDefaults', () => {
       { verify: 'true' },
       {
         runtime: 'opencode',
-        model: 'opencode-go/hy3',
+        model: 'opencode-go/deepseek-v4.1-flash',
         escalateModel: 'opencode-go/qwen3.7-plus',
         reviewRuntime: 'cursor',
         reviewModel: 'grok-4.6',
@@ -109,7 +109,7 @@ describe('applyLoopDefaults', () => {
     expect(warnings).toEqual([])
     expect(merged).toMatchObject({
       runtime: 'opencode',
-      model: 'opencode-go/hy3',
+      model: 'opencode-go/deepseek-v4.1-flash',
       escalateModel: 'opencode-go/qwen3.7-plus',
       reviewModel: 'grok-4.6',
     })

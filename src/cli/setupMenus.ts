@@ -293,9 +293,13 @@ const MODEL_BLURBS: Record<string, string> = {
     'DeepSeek 4.1 Flash — current Flash. Default DSH worker. Image-capable by default.',
   'deepseek-v4.1-flash':
     'DeepSeek V4.1 Flash — current Flash on OpenCode Go and Cline Pass. Default worker there.',
+  'deepseek-v4.1-flash-fast':
+    'DeepSeek V4.1 Flash fast variant — same Flash tier at 2× list price for lower latency.',
   'deepseek-v4-flash':
     'DeepSeek V4 Flash — previous Flash. Still allowed.',
-  hy3: 'Tencent Hy3 — slower than Flash, often stronger coding. Large Go monthly quota.',
+  hy4: 'Tencent Hy4 — stronger Hy successor. Higher list price than Flash; not the default worker.',
+  'hy4-flash':
+    'Tencent Hy4.1 Flash — cheap Hy worker class. Lower list price than DeepSeek V4.1 Flash.',
   'deepseek-v4-flash-vision-exp':
     'DeepSeek V4 Flash Vision (experimental) — image-capable Flash.',
   'deepseek-v4-pro':
@@ -318,12 +322,22 @@ const MODEL_BLURBS: Record<string, string> = {
     'Qwen3.8 Max — heavy / long-context coding. Current Qwen top of this list; burns more quota than Plus.',
   'kimi-k3':
     'Moonshot Kimi K3 — long-horizon agentic coding (plan, multi-file, verify). Strongest Kimi here; heaviest quota.',
+  'kimi-k3.1-pro':
+    'Moonshot Kimi K3.1 Pro — high-capability Kimi between K3 and K3.2 Flash.',
+  'kimi-k3.1-pro-fast':
+    'Moonshot Kimi K3.1 Pro fast variant — 2× list price over K3.1 Pro for lower latency.',
+  'kimi-k3.2-flash':
+    'Moonshot Kimi K3.2 Flash — cheap Kimi fast tier, slightly above DeepSeek Flash list price.',
+  'muse-ember-1.1':
+    'Meta Muse Ember 1.1 on OpenCode Go — cheap worker row; not the Muse CLI contributor model.',
   'kimi-k2.7-code':
     'Moonshot Kimi K2.7 Code — coding-specialized. Faster and cheaper than K3; better Kimi for narrow fixes.',
   'kimi-k2.6':
     'Moonshot Kimi K2.6 — general agentic coding. Cheaper than K2.7 Code and K3.',
   'glm-5.3':
     'Z.ai GLM-5.3 — deep reasoning and hard refactors. More capable (and more quota) than GLM-5.2.',
+  'glm-5.3-fast':
+    'Z.ai GLM-5.3 fast variant — 2× list price over GLM-5.3 for lower latency.',
   'glm-5.2':
     'Z.ai GLM-5.2 — deep reasoning at lower quota than 5.3.',
   'gpt-5.6-luna':

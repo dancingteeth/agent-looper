@@ -29,14 +29,14 @@ describe('loopToolErrors', () => {
       {
         role: 'worker',
         runtime: 'opencode',
-        model: 'opencode-go/hy3',
+        model: 'opencode-go/deepseek-v4.1-flash',
         toolEndErrors: 2,
         toolCallAsPlainText: 0,
       },
       {
         role: 'worker',
         runtime: 'opencode',
-        model: 'opencode-go/hy3',
+        model: 'opencode-go/deepseek-v4.1-flash',
         toolEndErrors: 1,
         toolCallAsPlainText: 1,
       },
